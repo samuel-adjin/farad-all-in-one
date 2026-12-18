@@ -33,3 +33,22 @@ export async function inspectPdf(bytes: ArrayBuffer): Promise<PdfInspection> {
 
 /** Lets the browser paint progress and handle Cancel between pages. */
 export const yieldToBrowser = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+export type PageBox = { x: number; y: number; width: number; height: number };
+
+/**
+ * Maps a point measured on the page as displayed (after /Rotate) back into
+ * the page's own coordinates, so the label reads upright on rotated pages.
+ */
+export function toPageSpace(box: PageBox, rotation: number, vx: number, vy: number) {
+  switch (rotation) {
+    case 90:
+      return { x: box.x + box.width - vy, y: box.y + vx };
+    case 180:
+      return { x: box.x + box.width - vx, y: box.y + box.height - vy };
+    case 270:
+      return { x: box.x + vy, y: box.y + box.height - vx };
+    default:
+      return { x: box.x + vx, y: box.y + vy };
+  }
+}

@@ -1,0 +1,106 @@
+import { ChevronDown } from "lucide-react";
+import { ToolChip } from "@/components/shared/tool-chip";
+import { PLANS } from "@/config/plans";
+import { getTool } from "@/config/tools";
+import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
+import { LIMITS } from "../utils/watermark";
+
+const STEPS = [
+  { title: "Add your PDF", body: "Choose a PDF, or drop it on the page. Nothing is uploaded." },
+  {
+    title: "Design the stamp",
+    body: "Type text like “CONFIDENTIAL” or add your logo. Set opacity and angle, and choose one stamp per page or a repeating pattern.",
+  },
+  { title: "Download", body: "Your watermarked PDF is saved on your device in seconds, ready to download." },
+];
+
+const FAQ = [
+  {
+    q: "Are my files uploaded?",
+    a: "No. Watermarking runs in your browser using your device’s memory. Your PDF and logo stay on your computer or phone, and closing the tab clears them.",
+  },
+  {
+    q: "Can someone remove the watermark?",
+    a: "Yes, with effort. A watermark is a visible stamp drawn on top of the page. It discourages copying and shows where a document came from, but someone with a PDF editor can remove it. It doesn’t encrypt or lock the file.",
+  },
+  {
+    q: "Which logo formats can I use?",
+    a: `PNG or JPG images up to ${formatBytes(LIMITS.logoBytes)}. A PNG with a transparent background looks best.`,
+  },
+  {
+    q: "Can I leave the cover page clean?",
+    a: "Yes. Set “From page” to 2 and the cover page stays as it is.",
+  },
+  {
+    q: "Is the original file changed?",
+    a: "No. Your original PDF is never modified; the watermarked pages are saved as a new file.",
+  },
+  {
+    q: "Is there a size limit?",
+    a: `Free watermarking takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Premium raises the limit to ${formatBytes(PLANS.premium.maxFileBytes)}.`,
+  },
+];
+
+const RELATED = ["page-numbers", "add-text", "protect", "merge"];
+
+export function WatermarkHowTo() {
+  return (
+    <section aria-labelledby="watermark-howto">
+      <h2 id="watermark-howto" className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.025em] md:text-h2">
+        How to watermark a PDF
+      </h2>
+      <ol className="mt-6 grid list-none gap-6 p-0 md:grid-cols-3">
+        {STEPS.map((step, index) => (
+          <li key={step.title} className="grid gap-2">
+            <span className="font-mono text-body-sm font-medium text-primary" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 className="m-0 text-base leading-6 font-semibold">{step.title}</h3>
+            <p className="m-0 text-body text-muted-foreground">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export function WatermarkFaq() {
+  return (
+    <section aria-labelledby="watermark-faq">
+      <h2 id="watermark-faq" className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.025em] md:text-h2">
+        Questions
+      </h2>
+      <div className="mt-4 border-t border-border">
+        {FAQ.map((item, index) => (
+          <details key={item.q} open={index === 0} className="group border-b border-border py-4">
+            <summary className="flex cursor-pointer list-none justify-between gap-4 text-body font-medium [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <ChevronDown
+                className="size-4 shrink-0 self-center transition-transform group-open:rotate-180"
+                aria-hidden="true"
+                strokeWidth={1.75}
+              />
+            </summary>
+            <p className="mt-2 mb-0 text-muted-foreground">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function WatermarkRelatedTools() {
+  return (
+    <section aria-labelledby="watermark-related">
+      <h2 id="watermark-related" className="m-0 mb-3 text-h3 font-semibold">
+        Related tools
+      </h2>
+      <div className="flex flex-wrap gap-2">
+        {RELATED.map((id) => {
+          const tool = getTool(id);
+          return tool ? <ToolChip key={id} icon={tool.icon} label={tool.name} href={tool.href} /> : null;
+        })}
+      </div>
+    </section>
+  );
+}

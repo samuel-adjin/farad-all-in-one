@@ -3,7 +3,7 @@
  * Existing page content is kept; only a small text drawing is appended.
  */
 
-import { loadDocument, loadPdfLib, yieldToBrowser } from "@/features/pdf-tools/shared/utils/pdf-document";
+import { loadDocument, loadPdfLib, toPageSpace, yieldToBrowser } from "@/features/pdf-tools/shared/utils/pdf-document";
 import { formatLabel, splitPosition, type NumberingOptions } from "./numbering";
 
 export class PageNumbersError extends Error {
@@ -12,6 +12,8 @@ export class PageNumbersError extends Error {
     this.name = "PageNumbersError";
   }
 }
+
+export { toPageSpace } from "@/features/pdf-tools/shared/utils/pdf-document";
 
 export type PageNumbersProgress = { pagesDone: number; pagesTotal: number };
 
@@ -22,25 +24,6 @@ type Options = {
 
 /** Distance from the page edge, in points (half an inch). */
 export const MARGIN = 36;
-
-type Box = { x: number; y: number; width: number; height: number };
-
-/**
- * Maps a point measured on the page as displayed (after /Rotate) back into
- * the page's own coordinates, so the label reads upright on rotated pages.
- */
-export function toPageSpace(box: Box, rotation: number, vx: number, vy: number) {
-  switch (rotation) {
-    case 90:
-      return { x: box.x + box.width - vy, y: box.y + vx };
-    case 180:
-      return { x: box.x + box.width - vx, y: box.y + box.height - vy };
-    case 270:
-      return { x: box.x + vy, y: box.y + box.height - vx };
-    default:
-      return { x: box.x + vx, y: box.y + vy };
-  }
-}
 
 export async function addPageNumbers(
   source: ArrayBuffer,

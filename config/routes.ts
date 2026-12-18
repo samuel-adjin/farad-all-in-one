@@ -10,4 +10,5 @@ export const ROUTES = {
   editPdf: "/edit-pdf",
   addText: "/add-text",
   pageNumbers: "/page-numbers",
+  watermark: "/watermark",
 } as const;
