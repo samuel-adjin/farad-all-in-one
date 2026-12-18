@@ -11,7 +11,7 @@ import { PLANS } from "@/config/plans";
 import { ROUTES } from "@/config/routes";
 import { getTool } from "@/config/tools";
 import type { MergeResult } from "../hooks/use-merge-pdf";
-import { formatBytes, formatPages, pluralFiles } from "../utils/format";
+import { formatBytes, formatPages, pluralFiles } from "@/features/pdf-tools/shared/utils/format";
 
 type SuccessCardProps = {
   result: MergeResult;

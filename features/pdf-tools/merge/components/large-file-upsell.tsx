@@ -3,7 +3,7 @@ import { Check, Cloud } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PLANS } from "@/config/plans";
 import { ROUTES } from "@/config/routes";
-import { formatBytes } from "../utils/format";
+import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
 
 const BENEFITS = [
   "Large files, scans and photo-heavy PDFs",

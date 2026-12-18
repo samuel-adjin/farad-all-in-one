@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { ToolChip } from "@/components/shared/tool-chip";
 import { PLANS } from "@/config/plans";
 import { getTool } from "@/config/tools";
-import { formatBytes } from "../utils/format";
+import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
 
 const STEPS = [
   { title: "Add your files", body: "Choose two or more PDFs, or drop them on the page. Nothing is uploaded." },

@@ -6,10 +6,10 @@ import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpToLine, Eye, EyeOff, Gri
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { MergeFile } from "../hooks/use-merge-pdf";
-import type { PageThumbnails } from "../hooks/use-page-thumbnails";
+import type { PageThumbnails } from "@/features/pdf-tools/shared/hooks/use-page-thumbnails";
 import type { PageRef } from "../utils/page-order";
 import { FileTag } from "./file-tag";
-import { PageImage } from "./page-image";
+import { PageImage } from "@/features/pdf-tools/shared/components/page-image";
 
 type PageGridProps = {
   pages: readonly PageRef[];

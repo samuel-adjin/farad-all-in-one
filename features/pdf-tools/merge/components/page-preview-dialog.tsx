@@ -4,10 +4,10 @@ import { Dialog } from "radix-ui";
 import { ChevronLeft, ChevronRight, Eye, EyeOff, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { MergeFile } from "../hooks/use-merge-pdf";
-import type { PageThumbnails } from "../hooks/use-page-thumbnails";
+import type { PageThumbnails } from "@/features/pdf-tools/shared/hooks/use-page-thumbnails";
 import type { PageRef } from "../utils/page-order";
 import { FileTag } from "./file-tag";
-import { PageImage } from "./page-image";
+import { PageImage } from "@/features/pdf-tools/shared/components/page-image";
 
 type PagePreviewDialogProps = {
   /** Full-order index of the page shown, or null when closed. */

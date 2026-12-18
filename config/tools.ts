@@ -49,7 +49,7 @@ export const TOOL_CATEGORIES: readonly ToolCategory[] = [
 
 export const TOOLS: readonly Tool[] = [
   { id: "merge", name: "Merge PDF", description: "Combine files in any order", category: "Organize", icon: Merge, local: true, premium: false, href: ROUTES.mergePdf },
-  { id: "split", name: "Split PDF", description: "Extract pages or ranges", category: "Organize", icon: Split, local: true, premium: false },
+  { id: "split", name: "Split PDF", description: "Extract pages or ranges", category: "Organize", icon: Split, local: true, premium: false, href: ROUTES.splitPdf },
   { id: "compress", name: "Compress PDF", description: "Shrink for email and upload", category: "Organize", icon: Shrink, local: true, premium: false },
   { id: "rotate", name: "Rotate pages", description: "Fix sideways scans", category: "Organize", icon: RotateCw, local: true, premium: false },
   { id: "reorder", name: "Reorder pages", description: "Drag pages into place", category: "Organize", icon: Layers, local: true, premium: false },

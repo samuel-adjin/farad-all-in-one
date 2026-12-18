@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PrivacyNote } from "@/components/shared/privacy-note";
 import type { MergeFile } from "../hooks/use-merge-pdf";
 import type { MergeProgress } from "../utils/merge-pdfs";
-import { pluralFiles } from "../utils/format";
+import { pluralFiles } from "@/features/pdf-tools/shared/utils/format";
 
 type ProcessingCardProps = {
   files: readonly MergeFile[];

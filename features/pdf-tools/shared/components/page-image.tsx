@@ -3,12 +3,11 @@
 import { useEffect, useRef } from "react";
 import { FileX } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { MergeFile } from "../hooks/use-merge-pdf";
-import type { PageThumbnails, ThumbnailSize } from "../hooks/use-page-thumbnails";
+import type { PageThumbnails, PreviewFile, ThumbnailSize } from "../hooks/use-page-thumbnails";
 
 type PageImageProps = {
   thumbnails: PageThumbnails;
-  file: MergeFile;
+  file: PreviewFile;
   pageIndex: number;
   size?: ThumbnailSize;
   className?: string;

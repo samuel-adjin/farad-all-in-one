@@ -2,8 +2,8 @@ import { CircleAlert, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FileThumb } from "@/components/shared/file-thumb";
 import type { RejectedFile } from "../hooks/use-merge-pdf";
-import { formatBytes } from "../utils/format";
-import { MAX_MERGE_FILES } from "../utils/validate-pdf";
+import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
+import { MAX_MERGE_FILES } from "../utils/limits";
 
 type RejectedFilesProps = {
   files: readonly RejectedFile[];

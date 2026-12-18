@@ -5,6 +5,9 @@ import { openPreviewDocument, type PreviewDocument } from "../utils/render-pdf-p
 
 export type ThumbnailSize = "thumb" | "large";
 
+/** Anything with a stable id and the File to render pages from. */
+export type PreviewFile = { id: string; file: File };
+
 const WIDTHS: Record<ThumbnailSize, number> = { thumb: 160, large: 820 };
 const MAX_CONCURRENT_RENDERS = 2;
 

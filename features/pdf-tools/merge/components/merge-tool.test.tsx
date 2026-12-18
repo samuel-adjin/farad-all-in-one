@@ -5,7 +5,7 @@ import { makeEncryptedPdfFile, makeFakePdfFile, makePdfFile } from "@/test/fixtu
 import { MergeTool } from "./merge-tool";
 
 // jsdom has no canvas, so previews are unavailable; the tool must still work.
-vi.mock("../utils/render-pdf-page", () => ({
+vi.mock("@/features/pdf-tools/shared/utils/render-pdf-page", () => ({
   openPreviewDocument: () => Promise.reject(new Error("no canvas in jsdom")),
 }));
 

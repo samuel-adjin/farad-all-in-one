@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { FileThumb } from "@/components/shared/file-thumb";
 import { cn } from "@/lib/utils";
 import type { MergeFile } from "../hooks/use-merge-pdf";
-import type { PageThumbnails } from "../hooks/use-page-thumbnails";
+import type { PageThumbnails } from "@/features/pdf-tools/shared/hooks/use-page-thumbnails";
 import type { PageRef } from "../utils/page-order";
 import { FileTag } from "./file-tag";
-import { formatBytes, formatPages } from "../utils/format";
+import { formatBytes, formatPages } from "@/features/pdf-tools/shared/utils/format";
 
 type FileListProps = {
   files: readonly MergeFile[];

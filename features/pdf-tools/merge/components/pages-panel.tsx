@@ -5,7 +5,7 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { MergeController } from "../hooks/use-merge-pdf";
-import type { PageThumbnails } from "../hooks/use-page-thumbnails";
+import type { PageThumbnails } from "@/features/pdf-tools/shared/hooks/use-page-thumbnails";
 import { FileTag } from "./file-tag";
 import { PageGrid } from "./page-grid";
 import { PagePreviewDialog } from "./page-preview-dialog";

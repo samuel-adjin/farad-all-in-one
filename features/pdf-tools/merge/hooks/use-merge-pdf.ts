@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PLANS } from "@/config/plans";
 import { MergeError, inspectPdf, mergePdfs, type MergeProgress } from "../utils/merge-pdfs";
-import { MAX_MERGE_FILES, checkPdfFile, type RejectReason } from "../utils/validate-pdf";
-import { toPdfFileName } from "../utils/format";
+import { checkPdfFile, type RejectReason } from "@/features/pdf-tools/shared/utils/validate-pdf";
+import { MAX_MERGE_FILES } from "../utils/limits";
+import { toPdfFileName } from "@/features/pdf-tools/shared/utils/format";
 import {
   fileTag,
   isCustomized,
