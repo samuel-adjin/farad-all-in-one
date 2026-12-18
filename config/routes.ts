@@ -9,4 +9,5 @@ export const ROUTES = {
   reorderPdf: "/reorder-pdf",
   editPdf: "/edit-pdf",
   addText: "/add-text",
+  pageNumbers: "/page-numbers",
 } as const;

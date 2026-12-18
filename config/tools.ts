@@ -60,7 +60,7 @@ export const TOOLS: readonly Tool[] = [
   { id: "pdf-to-excel", name: "PDF to Excel", description: "Tables to .xlsx", category: "Convert", icon: Table, local: false, premium: false },
   { id: "edit", name: "Edit PDF", description: "Change text and images", category: "Edit", icon: SquarePen, local: true, premium: false, href: ROUTES.editPdf },
   { id: "add-text", name: "Add text", description: "Type anywhere on a page", category: "Edit", icon: Type, local: true, premium: false, href: ROUTES.addText },
-  { id: "page-numbers", name: "Page numbers", description: "Bates or simple numbering", category: "Edit", icon: Hash, local: true, premium: false },
+  { id: "page-numbers", name: "Page numbers", description: "Bates or simple numbering", category: "Edit", icon: Hash, local: true, premium: false, href: ROUTES.pageNumbers },
   { id: "watermark", name: "Watermark", description: "Stamp text or a logo", category: "Edit", icon: Droplet, local: true, premium: false },
   { id: "annotate", name: "Annotate", description: "Highlight, comment, draw", category: "Edit", icon: Highlighter, local: true, premium: false },
   { id: "sign", name: "Sign PDF", description: "Sign yourself, no account", category: "Sign", icon: Signature, local: true, premium: false },
