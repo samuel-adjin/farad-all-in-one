@@ -5,4 +5,5 @@ export const ROUTES = {
   mergePdf: "/merge-pdf",
   splitPdf: "/split-pdf",
   compressPdf: "/compress-pdf",
+  rotatePdf: "/rotate-pdf",
 } as const;
