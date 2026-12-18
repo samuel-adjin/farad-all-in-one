@@ -26,3 +26,13 @@ export async function makeEncryptedPdfFile(name: string): Promise<File> {
   const bytes = await doc.save({ useObjectStreams: false });
   return new File([bytes.slice().buffer], name, { type: "application/pdf" });
 }
+
+/** A valid 1×1 PNG. */
+export const TINY_PNG = Uint8Array.from(
+  atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="),
+  (char) => char.charCodeAt(0),
+);
+
+export function makePngFile(name = "logo.png"): File {
+  return new File([TINY_PNG.slice().buffer], name, { type: "image/png" });
+}

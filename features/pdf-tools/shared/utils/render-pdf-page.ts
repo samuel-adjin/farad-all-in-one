@@ -95,6 +95,73 @@ export async function openPreviewDocument(file: File): Promise<PreviewDocument> 
   };
 }
 
+/** A page's raw structure as PDF.js reports it, in PDF user space. */
+export type RawPageData = {
+  view: readonly [number, number, number, number];
+  rotate: number;
+  textItems: { str: string; transform: number[]; width: number; fontName: string }[];
+  /** Font id to its PostScript name (when known) and generic family. */
+  fonts: Record<string, { name?: string; family?: string }>;
+  fnArray: number[];
+  argsArray: unknown[];
+  ops: Readonly<Record<string, number>>;
+};
+
+export type StructureDocument = {
+  pageCount: number;
+  readPage: (pageIndex: number) => Promise<RawPageData>;
+  destroy: () => void;
+};
+
+function fontName(page: PDFPageProxy, id: string): string | undefined {
+  try {
+    if (!page.commonObjs.has(id)) return undefined;
+    const font: unknown = page.commonObjs.get(id);
+    if (font && typeof font === "object" && "name" in font && typeof font.name === "string") return font.name;
+  } catch {
+    // Font data is optional; the generic family is used instead.
+  }
+  return undefined;
+}
+
+/** Opens a PDF to read text positions and drawing operators, not to render. */
+export async function openStructureDocument(file: Blob): Promise<StructureDocument> {
+  const pdfjs = await loadPdfJs();
+  const { task, doc } = await openDocument(file);
+
+  return {
+    pageCount: doc.numPages,
+    async readPage(pageIndex) {
+      const page = await doc.getPage(pageIndex + 1);
+      // The operator list loads the page's fonts, so it comes before font lookups.
+      const operators = await page.getOperatorList();
+      const content = await page.getTextContent();
+      const textItems = content.items.flatMap((item) =>
+        "str" in item ? [{ str: item.str, transform: item.transform, width: item.width, fontName: item.fontName }] : [],
+      );
+      const fonts: RawPageData["fonts"] = {};
+      for (const [id, style] of Object.entries(content.styles)) {
+        fonts[id] = { name: fontName(page, id), family: style.fontFamily };
+      }
+      const [x0 = 0, y0 = 0, x1 = 0, y1 = 0] = page.view;
+      const data: RawPageData = {
+        view: [x0, y0, x1, y1],
+        rotate: page.rotate,
+        textItems,
+        fonts,
+        fnArray: operators.fnArray,
+        argsArray: operators.argsArray,
+        ops: pdfjs.OPS,
+      };
+      page.cleanup();
+      return data;
+    },
+    destroy() {
+      void task.destroy();
+    },
+  };
+}
+
 export async function openRasterDocument(file: Blob): Promise<RasterDocument> {
   const { task, doc } = await openDocument(file);
 

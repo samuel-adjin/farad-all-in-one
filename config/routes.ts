@@ -7,4 +7,6 @@ export const ROUTES = {
   compressPdf: "/compress-pdf",
   rotatePdf: "/rotate-pdf",
   reorderPdf: "/reorder-pdf",
+  editPdf: "/edit-pdf",
+  addText: "/add-text",
 } as const;
