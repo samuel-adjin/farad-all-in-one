@@ -1,0 +1,97 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { Check, Cloud, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FileThumb } from "@/components/shared/file-thumb";
+import { PrivacyNote } from "@/components/shared/privacy-note";
+import { ToolChip } from "@/components/shared/tool-chip";
+import { PLANS } from "@/config/plans";
+import { ROUTES } from "@/config/routes";
+import { getTool } from "@/config/tools";
+import { formatBytes, formatPages } from "@/features/pdf-tools/shared/utils/format";
+import type { ReorderResult } from "../hooks/use-reorder-pdf";
+
+type ReorderSuccessCardProps = {
+  result: ReorderResult;
+  onBack: () => void;
+  onRestart: () => void;
+};
+
+const NEXT_TOOLS = [
+  { id: "rotate", label: "Rotate" },
+  { id: "compress", label: "Compress" },
+  { id: "sign", label: "Sign" },
+  { id: "split", label: "Split" },
+];
+
+export function ReorderSuccessCard({ result, onBack, onRestart }: ReorderSuccessCardProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // Move focus to the result so keyboard and screen-reader users land on it.
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  return (
+    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm md:rounded-xl">
+      <div className="grid justify-items-center gap-3 px-4 pt-10 pb-8 text-center md:px-6">
+        <span className="grid size-14 place-items-center rounded-full bg-success-subtle text-success">
+          <Check className="size-6" aria-hidden="true" strokeWidth={1.75} />
+        </span>
+        <h2 ref={headingRef} tabIndex={-1} className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.025em] outline-none md:text-h2">
+          Your reordered PDF is ready
+        </h2>
+        <p className="m-0 text-body text-muted-foreground">
+          Download it below.
+        </p>
+        <div className="mt-2 flex w-full max-w-[560px] items-center gap-3 rounded-md border border-border bg-card p-3 text-left shadow-sm">
+          <FileThumb />
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-label font-medium">{result.fileName}</div>
+            <div className="font-mono text-caption leading-[18px] text-muted-foreground">
+              {formatPages(result.pageCount)} · {formatBytes(result.size)}
+            </div>
+          </div>
+          <Button asChild>
+            <a href={result.url} download={result.fileName} aria-label={`Download ${result.fileName}`}>
+              <Download aria-hidden="true" strokeWidth={1.75} />
+              <span className="hidden sm:inline">Download</span>
+            </a>
+          </Button>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <PrivacyNote title="Processed in your browser.">Nothing is uploaded.</PrivacyNote>
+          <Button variant="link" className="text-body-sm" onClick={onBack}>
+            Change order
+          </Button>
+          <Button variant="link" className="text-body-sm" onClick={onRestart}>
+            Reorder another PDF
+          </Button>
+        </div>
+      </div>
+      <div className="grid gap-4 border-t border-border p-5">
+        <div className="grid justify-items-center gap-2.5">
+          <span className="text-caption tracking-[0.06em] text-muted-foreground uppercase">Continue with your file</span>
+          <div className="flex flex-wrap justify-center gap-2">
+            {NEXT_TOOLS.map(({ id, label }) => {
+              const tool = getTool(id);
+              return tool ? <ToolChip key={id} icon={tool.icon} label={label} href={tool.href} /> : null;
+            })}
+          </div>
+        </div>
+        <div className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg bg-accent p-4 text-accent-foreground md:grid-cols-[auto_1fr_auto]">
+          <Cloud className="size-5" aria-hidden="true" strokeWidth={1.75} />
+          <p className="m-0 text-body-sm">
+            <b className="font-semibold">Keep it in Inkwell</b> — save to a folder, share a link, and track who signs.{" "}
+            {PLANS.premium.storageLabel} for ${PLANS.premium.priceMonthlyUsd}/month.
+          </p>
+          <Button asChild variant="outline" size="sm" className="col-span-full md:col-span-1">
+            <Link href={ROUTES.pricing}>Save to Inkwell</Link>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

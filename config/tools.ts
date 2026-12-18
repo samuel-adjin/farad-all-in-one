@@ -52,7 +52,7 @@ export const TOOLS: readonly Tool[] = [
   { id: "split", name: "Split PDF", description: "Extract pages or ranges", category: "Organize", icon: Split, local: true, premium: false, href: ROUTES.splitPdf },
   { id: "compress", name: "Compress PDF", description: "Shrink for email and upload", category: "Organize", icon: Shrink, local: true, premium: false, href: ROUTES.compressPdf },
   { id: "rotate", name: "Rotate pages", description: "Fix sideways scans", category: "Organize", icon: RotateCw, local: true, premium: false, href: ROUTES.rotatePdf },
-  { id: "reorder", name: "Reorder pages", description: "Drag pages into place", category: "Organize", icon: Layers, local: true, premium: false },
+  { id: "reorder", name: "Reorder pages", description: "Drag pages into place", category: "Organize", icon: Layers, local: true, premium: false, href: ROUTES.reorderPdf },
   { id: "pdf-to-word", name: "PDF to Word", description: "Editable .docx, layout kept", category: "Convert", icon: FileText, local: false, premium: false },
   { id: "word-to-pdf", name: "Word to PDF", description: "From .docx, .doc or .odt", category: "Convert", icon: FileText, local: false, premium: false },
   { id: "pdf-to-jpg", name: "PDF to JPG", description: "Every page as an image", category: "Convert", icon: Image, local: true, premium: false },
