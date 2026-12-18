@@ -40,9 +40,8 @@ export function LargeFileUpsell() {
           <small className="text-label font-normal tracking-normal text-muted-foreground">/ month · cancel anytime</small>
         </p>
         <div className="flex flex-wrap gap-2">
-          {/* Compress and checkout routes are not built yet. */}
-          <Button variant="ghost" disabled>
-            Compress it first — free
+          <Button asChild variant="ghost">
+            <Link href={ROUTES.compressPdf}>Compress it first — free</Link>
           </Button>
           <Button asChild>
             <Link href={ROUTES.pricing}>Get Premium</Link>
