@@ -12,4 +12,5 @@ export const ROUTES = {
   pageNumbers: "/page-numbers",
   watermark: "/watermark",
   annotatePdf: "/annotate-pdf",
+  protectPdf: "/protect-pdf",
 } as const;

@@ -67,7 +67,7 @@ export const TOOLS: readonly Tool[] = [
   { id: "fill-sign", name: "Fill & sign", description: "Complete PDF forms", category: "Sign", icon: ClipboardPen, local: true, premium: false },
   { id: "request-signatures", name: "Request signatures", description: "Track who has signed", category: "Sign", icon: Send, local: false, premium: true },
   { id: "audit-certificate", name: "Audit certificate", description: "Proof of every signature", category: "Sign", icon: CircleCheck, local: false, premium: true },
-  { id: "protect", name: "Protect PDF", description: "Add a password", category: "Secure", icon: Lock, local: true, premium: false },
+  { id: "protect", name: "Protect PDF", description: "Add a password", category: "Secure", icon: Lock, local: true, premium: false, href: ROUTES.protectPdf },
   { id: "unlock", name: "Unlock PDF", description: "Remove a known password", category: "Secure", icon: LockOpen, local: true, premium: false },
   { id: "redact", name: "Redact PDF", description: "Black out text for good", category: "Secure", icon: Rows3, local: true, premium: false },
   { id: "remove-metadata", name: "Remove metadata", description: "Strip author and history", category: "Secure", icon: Tag, local: true, premium: false },
