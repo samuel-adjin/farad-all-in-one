@@ -2,31 +2,17 @@
 
 import type { CSSProperties, KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
-import { useDragMove, type Shift } from "../hooks/use-drag-move";
-import { applyMatrix, rectToViewport, type Point, type Rect, type Viewport } from "@/features/pdf-tools/shared/utils/coords";
+import { useDragMove, type Shift } from "@/features/pdf-tools/shared/hooks/use-drag-move";
+import type { Rect, Viewport } from "@/features/pdf-tools/shared/utils/coords";
+import { placement } from "@/features/pdf-tools/shared/utils/overlay-style";
 import { fitUpright } from "../utils/edits";
 import { cssFont, type FontKey } from "@/features/pdf-tools/shared/utils/font-match";
 
-/** Positions a user-space rect on the page box as percentages, so no measuring is needed. */
-export function placement(rect: Rect, viewport: Viewport): CSSProperties {
-  const box = rectToViewport(rect, viewport.transform);
-  return {
-    left: `${(box.x / viewport.width) * 100}%`,
-    top: `${(box.y / viewport.height) * 100}%`,
-    width: `${(box.width / viewport.width) * 100}%`,
-    height: `${(box.height / viewport.height) * 100}%`,
-  };
-}
+export { anchor, placement } from "@/features/pdf-tools/shared/utils/overlay-style";
 
 /** Font size relative to the page box width (a container query unit), matching any zoom. */
 export function fontStyle(font: FontKey, fontSize: number, viewport: Viewport): CSSProperties {
   return { ...cssFont(font), fontSize: `${(fontSize / viewport.width) * 100}cqw`, lineHeight: 1 };
-}
-
-/** Positions an overlay's top-left corner at a user-space point. */
-export function anchor(point: Point, viewport: Viewport): CSSProperties {
-  const [x, y] = applyMatrix(viewport.transform, point.x, point.y);
-  return { left: `${(x / viewport.width) * 100}%`, top: `${(y / viewport.height) * 100}%` };
 }
 
 const HOTSPOT =

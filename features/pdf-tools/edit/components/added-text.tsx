@@ -4,7 +4,7 @@ import { useId, type KeyboardEvent, type ReactNode } from "react";
 import { Bold, Italic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useDragMove } from "../hooks/use-drag-move";
+import { useDragMove } from "@/features/pdf-tools/shared/hooks/use-drag-move";
 import type { NewText } from "../hooks/use-edit-pdf";
 import type { Point, Viewport } from "@/features/pdf-tools/shared/utils/coords";
 import { LINE_HEIGHT } from "../utils/edits";

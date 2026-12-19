@@ -12,6 +12,7 @@ export const ROUTES = {
   pageNumbers: "/page-numbers",
   watermark: "/watermark",
   annotatePdf: "/annotate-pdf",
+  signPdf: "/sign-pdf",
   protectPdf: "/protect-pdf",
   unlockPdf: "/unlock-pdf",
   redactPdf: "/redact-pdf",
