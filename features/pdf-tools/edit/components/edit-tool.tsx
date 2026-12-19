@@ -13,7 +13,7 @@ import { pagesWithEdits } from "../utils/edits";
 import { EditProcessingCard } from "./edit-processing-card";
 import { EditSuccessCard } from "./edit-success-card";
 import { PageEditor } from "./page-editor";
-import { PageNavigator } from "./page-navigator";
+import { PageNavigator } from "@/features/pdf-tools/shared/components/page-navigator";
 
 const ACCEPT = "application/pdf,.pdf";
 

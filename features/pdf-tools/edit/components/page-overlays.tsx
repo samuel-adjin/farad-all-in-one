@@ -3,9 +3,9 @@
 import type { CSSProperties, KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
 import { useDragMove, type Shift } from "../hooks/use-drag-move";
-import { applyMatrix, rectToViewport, type Point, type Rect, type Viewport } from "../utils/coords";
+import { applyMatrix, rectToViewport, type Point, type Rect, type Viewport } from "@/features/pdf-tools/shared/utils/coords";
 import { fitUpright } from "../utils/edits";
-import { cssFont, type FontKey } from "../utils/font-match";
+import { cssFont, type FontKey } from "@/features/pdf-tools/shared/utils/font-match";
 
 /** Positions a user-space rect on the page box as percentages, so no measuring is needed. */
 export function placement(rect: Rect, viewport: Viewport): CSSProperties {

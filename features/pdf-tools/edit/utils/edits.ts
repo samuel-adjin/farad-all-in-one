@@ -3,8 +3,8 @@
  * the original page; nothing underneath is removed.
  */
 
-import { isSideways, type Point, type Rect } from "./coords";
-import type { FontKey } from "./font-match";
+import { isSideways, type Point, type Rect } from "@/features/pdf-tools/shared/utils/coords";
+import type { FontKey } from "@/features/pdf-tools/shared/utils/font-match";
 
 export type TextEdit = {
   kind: "text";

@@ -6,7 +6,7 @@ import { inspectPdf } from "@/features/pdf-tools/shared/utils/pdf-document";
 import { checkPdfFile, type RejectReason } from "@/features/pdf-tools/shared/utils/validate-pdf";
 import { applyEdits, EditError, type EditProgress, type ImageSource } from "../utils/apply-edits";
 import { DEFAULT_TEXT_COLOR } from "../utils/color";
-import { clampPoint, clampToPage, isSideways, type PageGeometry, type Rect } from "../utils/coords";
+import { clampPoint, clampToPage, isSideways, type PageGeometry, type Rect } from "@/features/pdf-tools/shared/utils/coords";
 import {
   commit,
   EMPTY_HISTORY,
@@ -23,7 +23,7 @@ import {
   type TextAddChange,
   type TextAddEdit,
 } from "../utils/edits";
-import type { ImageBox, TextRun } from "../utils/page-objects";
+import type { ImageBox, TextRun } from "@/features/pdf-tools/shared/utils/page-objects";
 import { checkImageFile } from "../utils/validate-image";
 
 export type EditFile = {

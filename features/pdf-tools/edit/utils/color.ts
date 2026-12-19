@@ -1,4 +1,4 @@
-import type { Rect } from "./coords";
+import type { Rect } from "@/features/pdf-tools/shared/utils/coords";
 
 export const DEFAULT_COVER = "#ffffff";
 export const DEFAULT_TEXT_COLOR = "#000000";

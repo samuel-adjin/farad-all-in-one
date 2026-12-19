@@ -2,9 +2,9 @@
 
 import type { KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
-import type { Viewport } from "../utils/coords";
-import { unsupportedChars } from "../utils/font-match";
-import type { TextRun } from "../utils/page-objects";
+import type { Viewport } from "@/features/pdf-tools/shared/utils/coords";
+import { unsupportedChars } from "@/features/pdf-tools/shared/utils/font-match";
+import type { TextRun } from "@/features/pdf-tools/shared/utils/page-objects";
 import { fontStyle, placement } from "./page-overlays";
 import { ColorControl, FontSizeControl, UnsupportedCharsAlert } from "./text-style-controls";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { deltaToPdf, type Viewport } from "../utils/coords";
+import { deltaToPdf, type Viewport } from "@/features/pdf-tools/shared/utils/coords";
 
 /** A movement in user space. */
 export type Shift = { dx: number; dy: number };

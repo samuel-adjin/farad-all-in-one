@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useDragMove } from "../hooks/use-drag-move";
 import type { NewText } from "../hooks/use-edit-pdf";
-import type { Point, Viewport } from "../utils/coords";
+import type { Point, Viewport } from "@/features/pdf-tools/shared/utils/coords";
 import { LINE_HEIGHT } from "../utils/edits";
-import { composeFont, fontParts, unsupportedChars, type FontFamily } from "../utils/font-match";
+import { composeFont, fontParts, unsupportedChars, type FontFamily } from "@/features/pdf-tools/shared/utils/font-match";
 import { anchor, fontStyle } from "./page-overlays";
 import { ColorControl, FontSizeControl, UnsupportedCharsAlert } from "./text-style-controls";
 

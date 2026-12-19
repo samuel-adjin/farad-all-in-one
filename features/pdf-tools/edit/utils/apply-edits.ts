@@ -4,10 +4,10 @@
  */
 
 import { loadDocument, loadPdfLib, yieldToBrowser } from "@/features/pdf-tools/shared/utils/pdf-document";
-import { uprightPlacement, type Rect } from "./coords";
+import { uprightPlacement, type Rect } from "@/features/pdf-tools/shared/utils/coords";
 import { hexToRgb01 } from "./color";
 import { fitUpright, LINE_HEIGHT, textAddBaseline, type Edit } from "./edits";
-import { unsupportedChars, type FontKey } from "./font-match";
+import { unsupportedChars, type FontKey } from "@/features/pdf-tools/shared/utils/font-match";
 import type { ImageFormat } from "./validate-image";
 
 export class EditError extends Error {
