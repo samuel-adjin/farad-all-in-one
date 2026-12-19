@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { CircleAlert, Info, Lock, Plus, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FileDropZone } from "@/components/shared/file-drop-zone";
 import { FileThumb } from "@/components/shared/file-thumb";
 import { PrivacyNote } from "@/components/shared/privacy-note";
+import { ROUTES } from "@/config/routes";
 import { formatBytes, formatPages } from "@/features/pdf-tools/shared/utils/format";
 import type { RejectReason } from "@/features/pdf-tools/shared/utils/validate-pdf";
 import { useProtectPdf, type ProtectController } from "../hooks/use-protect-pdf";
@@ -134,6 +136,14 @@ function EditorCard({ protect }: { protect: ProtectController }) {
                       : protect.saveError === "bad-password"
                         ? "The password has characters PDF encryption can’t use. Try another."
                         : "Something went wrong while encrypting the PDF. Try again."}
+                  {source.status === "encrypted" ? (
+                    <>
+                      {" "}
+                      <Link href={ROUTES.unlockPdf} className="text-destructive underline">
+                        Unlock it first
+                      </Link>
+                    </>
+                  ) : null}
                 </div>
               </div>
             ) : null}
