@@ -14,4 +14,5 @@ export const ROUTES = {
   annotatePdf: "/annotate-pdf",
   protectPdf: "/protect-pdf",
   unlockPdf: "/unlock-pdf",
+  redactPdf: "/redact-pdf",
 } as const;

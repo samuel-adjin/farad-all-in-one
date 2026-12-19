@@ -32,7 +32,7 @@ const FAQ = [
   UPLOAD_QUESTION,
   {
     q: "Is the old text removed from the file?",
-    a: "No. Your changes are drawn on top of the page: the old text or image is covered, but it is still in the file and can be found by copying, searching or with other PDF tools. Don’t use editing to hide sensitive information. Redact PDF, which removes content for good, is coming soon.",
+    a: "No. Your changes are drawn on top of the page: the old text or image is covered, but it is still in the file and can be found by copying, searching or with other PDF tools. Don’t use editing to hide sensitive information; use Redact PDF, which removes content for good.",
   },
   {
     q: "Why does my new text look slightly different?",
