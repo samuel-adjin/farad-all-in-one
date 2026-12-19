@@ -15,4 +15,5 @@ export const ROUTES = {
   protectPdf: "/protect-pdf",
   unlockPdf: "/unlock-pdf",
   redactPdf: "/redact-pdf",
+  removeMetadata: "/remove-metadata",
 } as const;

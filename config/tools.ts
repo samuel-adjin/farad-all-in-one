@@ -70,7 +70,7 @@ export const TOOLS: readonly Tool[] = [
   { id: "protect", name: "Protect PDF", description: "Add a password", category: "Secure", icon: Lock, local: true, premium: false, href: ROUTES.protectPdf },
   { id: "unlock", name: "Unlock PDF", description: "Remove a known password", category: "Secure", icon: LockOpen, local: true, premium: false, href: ROUTES.unlockPdf },
   { id: "redact", name: "Redact PDF", description: "Black out text for good", category: "Secure", icon: Rows3, local: true, premium: false, href: ROUTES.redactPdf },
-  { id: "remove-metadata", name: "Remove metadata", description: "Strip author and history", category: "Secure", icon: Tag, local: true, premium: false },
+  { id: "remove-metadata", name: "Remove metadata", description: "Strip author and history", category: "Secure", icon: Tag, local: true, premium: false, href: ROUTES.removeMetadata },
 ];
 
 export function getTool(id: string): Tool | undefined {
