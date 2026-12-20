@@ -3,7 +3,7 @@
  * can draw it directly; the original pages are never changed in place.
  */
 
-import { clampToPage, isSideways, type PageGeometry, type Rect } from "@/features/pdf-tools/shared/utils/coords";
+import { clampToPage, isSideways, pointToPdf, type PageGeometry, type Rect, type Viewport } from "@/features/pdf-tools/shared/utils/coords";
 
 export type SignaturePlacement = { kind: "signature"; id: string; pageIndex: number; assetId: string; rect: Rect };
 /** A typed line such as the date. `rect` is the text box; text is drawn to fill its height. */
@@ -106,4 +106,37 @@ export function formatSigningDate(date: Date): string {
 export function signedFileName(name: string): string {
   const base = name.replace(/\.pdf$/i, "") || "document";
   return `${base}-signed.pdf`;
+}
+
+/** The largest rect with the image's on-screen aspect ratio that fits centred inside `box`, such as a form's signature field. */
+export function fitSignatureRect(box: Rect, rotate: number, imageWidth: number, imageHeight: number): Rect {
+  const sideways = isSideways(rotate);
+  const [across, down] = sideways ? [box.height, box.width] : [box.width, box.height];
+  const scale = Math.min(across / Math.max(imageWidth, 1), down / Math.max(imageHeight, 1));
+  const [width, height] = sideways ? [imageHeight * scale, imageWidth * scale] : [imageWidth * scale, imageHeight * scale];
+  return { x: box.x + (box.width - width) / 2, y: box.y + (box.height - height) / 2, width, height };
+}
+
+/**
+ * A text box whose top-left corner on screen is the clicked point (viewport
+ * units), one line of `size` points tall and wide enough for `text`.
+ */
+export function textRectAt(screenX: number, screenY: number, viewport: Viewport, geometry: PageGeometry, text: string, size = TEXT_SIZE): Rect {
+  const across = textWidth(text, size);
+  const a = pointToPdf(screenX, screenY, viewport.transform);
+  const b = pointToPdf(screenX + across, screenY + size, viewport.transform);
+  const rect = { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y) };
+  return clampToPage(rect, geometry);
+}
+
+/** Resizes a text box along the line to fit `text`, keeping its size and start. */
+export function fitTextRect(rect: Rect, text: string, geometry: PageGeometry): Rect {
+  const sideways = isSideways(geometry.rotate);
+  const size = sideways ? rect.width : rect.height;
+  const across = textWidth(text, size);
+  return clampToPage(sideways ? { ...rect, height: across } : { ...rect, width: across }, geometry);
+}
+
+export function updateText(placements: readonly Placement[], id: string, text: string, rect: Rect): Placement[] {
+  return placements.map((p) => (p.id === id && p.kind === "text" ? { ...p, text, rect } : p));
 }

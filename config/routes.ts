@@ -13,6 +13,7 @@ export const ROUTES = {
   watermark: "/watermark",
   annotatePdf: "/annotate-pdf",
   signPdf: "/sign-pdf",
+  fillSign: "/fill-sign",
   protectPdf: "/protect-pdf",
   unlockPdf: "/unlock-pdf",
   redactPdf: "/redact-pdf",

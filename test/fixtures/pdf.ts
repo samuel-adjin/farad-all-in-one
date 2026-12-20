@@ -36,3 +36,62 @@ export const TINY_PNG = Uint8Array.from(
 export function makePngFile(name = "logo.png"): File {
   return new File([TINY_PNG.slice().buffer], name, { type: "image/png" });
 }
+
+/**
+ * A synthetic two-page form: name, notes (multiline), agree (checkbox),
+ * plan (radio), country (dropdown), a read-only reference and a signature field.
+ */
+export async function makeFormPdf(): Promise<Uint8Array> {
+  const { PDFName, PDFString } = await import("pdf-lib");
+  const doc = await PDFDocument.create();
+  const first = doc.addPage([300, 400]);
+  const second = doc.addPage([300, 400]);
+  const form = doc.getForm();
+
+  const name = form.createTextField("applicant.full_name");
+  name.addToPage(first, { x: 20, y: 340, width: 200, height: 20 });
+  name.acroField.dict.set(PDFName.of("TU"), PDFString.of("Full name"));
+  name.enableRequired();
+  name.setMaxLength(40);
+
+  const notes = form.createTextField("notes");
+  notes.enableMultiline();
+  notes.addToPage(first, { x: 20, y: 240, width: 200, height: 60 });
+
+  const agree = form.createCheckBox("agree");
+  agree.addToPage(first, { x: 20, y: 200, width: 14, height: 14 });
+
+  const plan = form.createRadioGroup("plan");
+  plan.addOptionToPage("Basic", first, { x: 20, y: 160, width: 14, height: 14 });
+  plan.addOptionToPage("Plus", first, { x: 60, y: 160, width: 14, height: 14 });
+
+  const country = form.createDropdown("country");
+  country.addOptions(["Canada", "Mexico"]);
+  country.addToPage(first, { x: 20, y: 120, width: 120, height: 20 });
+
+  const reference = form.createTextField("reference");
+  reference.setText("REF-1");
+  reference.enableReadOnly();
+  reference.addToPage(first, { x: 20, y: 80, width: 120, height: 20 });
+
+  // pdf-lib can't create signature fields, so build a bare /FT /Sig widget by hand.
+  const widget = doc.context.obj({
+    Type: "Annot",
+    Subtype: "Widget",
+    FT: "Sig",
+    T: PDFString.of("signature"),
+    Rect: [20, 40, 220, 80],
+    P: second.ref,
+    F: 4,
+  });
+  const widgetRef = doc.context.register(widget);
+  second.node.addAnnot(widgetRef);
+  form.acroForm.addField(widgetRef);
+
+  return doc.save();
+}
+
+export async function makeFormPdfFile(name: string): Promise<File> {
+  const bytes = await makeFormPdf();
+  return new File([bytes.slice().buffer], name, { type: "application/pdf" });
+}

@@ -47,7 +47,7 @@ const FAQ = [
 const RELATED = ["request-signatures", "fill-sign", "edit", "merge", "protect"];
 type Step = { title: string; body: string };
 
-function HowTo({ id, title, steps }: { id: string; title: string; steps: readonly Step[] }) {
+export function HowTo({ id, title, steps }: { id: string; title: string; steps: readonly Step[] }) {
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.025em] md:text-h2">
@@ -70,7 +70,7 @@ function HowTo({ id, title, steps }: { id: string; title: string; steps: readonl
 
 type Question = { q: string; a: string };
 
-function Faq({ id, items }: { id: string; items: readonly Question[] }) {
+export function Faq({ id, items }: { id: string; items: readonly Question[] }) {
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.025em] md:text-h2">
@@ -95,7 +95,7 @@ function Faq({ id, items }: { id: string; items: readonly Question[] }) {
   );
 }
 
-function RelatedTools({ id, tools }: { id: string; tools: readonly string[] }) {
+export function RelatedTools({ id, tools }: { id: string; tools: readonly string[] }) {
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="m-0 mb-3 text-h3 font-semibold">

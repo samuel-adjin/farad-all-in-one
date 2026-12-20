@@ -12,6 +12,7 @@ import {
   commit,
   describePlacement,
   EMPTY_HISTORY,
+  fitSignatureRect,
   initialSignatureRect,
   initialTextRect,
   redo as redoHistory,
@@ -20,6 +21,7 @@ import {
   signedFileName,
   undo as undoHistory,
   updateRect,
+  updateText,
   type History,
   type Placement,
 } from "../utils/placements";
@@ -46,10 +48,31 @@ const IMAGE_ERRORS = {
   unreadable: "couldn’t be read. Try another copy.",
 } as const;
 
+export type SignOptions = {
+  /**
+   * Runs on the original bytes before anything is stamped, e.g. to fill form fields.
+   * `fileId` is the open file's id, so state read from an earlier file is never applied. Throw SignError to report a problem.
+   */
+  prepare?: (source: ArrayBuffer, fileId: string, signal: AbortSignal) => Promise<Uint8Array>;
+  /** Whether the open file has something to save besides placements. */
+  hasChangesFor?: (fileId: string) => boolean;
+  outputName?: (name: string) => string;
+  /** How the result is described to screen readers, e.g. "signed" or "filled". */
+  resultNoun?: string;
+};
+
+function checkText(text: string): { text: string } | { error: string } {
+  const trimmed = text.trim();
+  if (!trimmed) return { error: "Type the text to add." };
+  const bad = unsupportedChars(trimmed);
+  if (bad.length) return { error: `These characters can’t be added: ${bad.join(" ")}` };
+  return { text: trimmed };
+}
+
 let idCounter = 0;
 const nextId = (prefix: string) => `${prefix}${++idCounter}`;
 
-export function useSignPdf() {
+export function useSignPdf({ prepare, hasChangesFor, outputName = signedFileName, resultNoun = "signed" }: SignOptions = {}) {
   const [source, setSource] = useState<SignFile | null>(null);
   const [rejected, setRejected] = useState<{ name: string; size: number; reason: RejectReason } | null>(null);
   const [history, setHistory] = useState<History>(EMPTY_HISTORY);
@@ -140,7 +163,7 @@ export function useSignPdf() {
   const placements = history.present;
   const pageCount = source?.status === "ready" ? (source.pageCount ?? 0) : 0;
   const signature = signatureId ? (assets[signatureId] ?? null) : null;
-  const canSave = phase === "signing" && placements.length > 0;
+  const canSave = phase === "signing" && (placements.length > 0 || (source !== null && (hasChangesFor?.(source.id) ?? false)));
 
   const apply = useCallback((update: (placements: Placement[]) => Placement[], message: string) => {
     setHistory((current) => commit(current, update(current.present)));
@@ -204,13 +227,57 @@ export function useSignPdf() {
     [apply, signature, pageIndex],
   );
 
+  /** Places the current signature inside a box, such as a form's signature field. Returns the new placement's id. */
+  const placeSignatureIn = useCallback(
+    (box: Rect, boxPageIndex: number, rotate: number): string | null => {
+      if (!signature) return null;
+      const id = nextId("p");
+      const rect = fitSignatureRect(box, rotate, signature.width, signature.height);
+      apply(
+        (current) => [...current, { kind: "signature", id, pageIndex: boxPageIndex, assetId: signature.id, rect }],
+        `Signature added to page ${boxPageIndex + 1}. Move it with the arrow keys.`,
+      );
+      return id;
+    },
+    [apply, signature],
+  );
+
+  /** Places text in a given box, such as where it was typed on the page. */
+  const placeTextIn = useCallback(
+    (text: string, rect: Rect, boxPageIndex: number): { id: string } | { error: string } => {
+      const checked = checkText(text);
+      if ("error" in checked) return checked;
+      const id = nextId("p");
+      apply(
+        (current) => [...current, { kind: "text", id, pageIndex: boxPageIndex, text: checked.text, rect }],
+        `“${checked.text}” added to page ${boxPageIndex + 1}.`,
+      );
+      return { id };
+    },
+    [apply],
+  );
+
+  /** Changes a text placement's words; empty text removes it. */
+  const editText = useCallback(
+    (id: string, text: string, rect: Rect): { id: string } | { error: string } => {
+      if (!text.trim()) {
+        apply((current) => removePlacement(current, id), "Text removed.");
+        return { id };
+      }
+      const checked = checkText(text);
+      if ("error" in checked) return checked;
+      apply((current) => updateText(current, id, checked.text, rect), `Text changed to “${checked.text}”.`);
+      return { id };
+    },
+    [apply],
+  );
+
   /** Places a line of text, such as the date. Returns an error message when the text can't be used. */
   const placeText = useCallback(
     (text: string, geometry: PageGeometry): { id: string } | { error: string } => {
-      const trimmed = text.trim();
-      if (!trimmed) return { error: "Type the text to add." };
-      const bad = unsupportedChars(trimmed);
-      if (bad.length) return { error: `These characters can’t be added: ${bad.join(" ")}` };
+      const checked = checkText(text);
+      if ("error" in checked) return checked;
+      const trimmed = checked.text;
       const id = nextId("p");
       const rect = initialTextRect(geometry, trimmed);
       apply((current) => [...current, { kind: "text", id, pageIndex, text: trimmed, rect }], `“${trimmed}” added to page ${pageIndex + 1}.`);
@@ -260,7 +327,9 @@ export function useSignPdf() {
     setProgress({ done: 0, total: placements.length });
 
     try {
-      const bytes = await applySignatures(await source.file.arrayBuffer(), placements, new Map(Object.entries(assets)), {
+      const original = await source.file.arrayBuffer();
+      const prepared = prepare ? (await prepare(original, source.id, controller.signal)).slice().buffer : original;
+      const bytes = await applySignatures(prepared, placements, new Map(Object.entries(assets)), {
         signal: controller.signal,
         onProgress: setProgress,
       });
@@ -268,9 +337,9 @@ export function useSignPdf() {
       const blob = new Blob([bytes.slice().buffer], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
-      setResult({ url, fileName: signedFileName(source.file.name), pageCount, size: blob.size });
+      setResult({ url, fileName: outputName(source.file.name), pageCount, size: blob.size });
       setPhase("success");
-      setAnnouncement("Your signed PDF is ready.");
+      setAnnouncement(`Your ${resultNoun} PDF is ready.`);
     } catch (error) {
       setPhase("signing");
       if (error instanceof SignError && error.code === "aborted") {
@@ -279,13 +348,13 @@ export function useSignPdf() {
         const code: SaveError =
           error instanceof SignError && (error.code === "unsupported-image" || error.code === "unsupported-text") ? error.code : "failed";
         setSaveError(code);
-        setAnnouncement("We couldn’t save your signed PDF.");
+        setAnnouncement(`We couldn’t save your ${resultNoun} PDF.`);
       }
     } finally {
       abortRef.current = null;
       setProgress(null);
     }
-  }, [canSave, source, placements, assets, pageCount, releaseResult]);
+  }, [canSave, source, prepare, placements, assets, pageCount, releaseResult, outputName, resultNoun]);
 
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
@@ -329,7 +398,10 @@ export function useSignPdf() {
     adoptRenderedSignature,
     adoptUploadedSignature,
     placeSignature,
+    placeSignatureIn,
     placeText,
+    placeTextIn,
+    editText,
     move,
     resize,
     remove,

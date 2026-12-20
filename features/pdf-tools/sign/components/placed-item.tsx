@@ -17,6 +17,8 @@ type PlacedItemProps = {
   onMove: (rect: Rect, message?: string) => void;
   onResize: (factor: number) => void;
   onRemove: () => void;
+  /** Edit the words of a text placement: double-click or Enter. */
+  onEdit?: () => void;
 };
 
 const shifted = (rect: Rect, { dx, dy }: Shift): Rect => ({ ...rect, x: rect.x + dx, y: rect.y + dy });
@@ -25,13 +27,16 @@ const shifted = (rect: Rect, { dx, dy }: Shift): Rect => ({ ...rect, x: rect.x +
  * A signature or text line on the page. Drag it, or use the arrow keys to
  * move (Shift for bigger steps), + and − to resize, and Delete to remove.
  */
-export function PlacedItem({ placement, viewport, imageUrl, selected, onSelect, onMove, onResize, onRemove }: PlacedItemProps) {
+export function PlacedItem({ placement, viewport, imageUrl, selected, onSelect, onMove, onResize, onRemove, onEdit }: PlacedItemProps) {
   const label = describePlacement(placement);
   const move = useDragMove(viewport, (shift, message) => onMove(shifted(placement.rect, shift), message));
   const shown = move.shift ? shifted(placement.rect, move.shift) : placement.rect;
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "Delete" || event.key === "Backspace") {
+    if (onEdit && event.key === "Enter") {
+      event.preventDefault();
+      onEdit();
+    } else if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault();
       onRemove();
     } else if (event.key === "+" || event.key === "=") {
@@ -48,12 +53,13 @@ export function PlacedItem({ placement, viewport, imageUrl, selected, onSelect, 
   return (
     <button
       type="button"
-      aria-label={`${label}. Arrow keys move it, plus and minus resize it, Delete removes it.`}
+      aria-label={`${label}. ${onEdit ? "Enter edits it, arrow" : "Arrow"} keys move it, plus and minus resize it, Delete removes it.`}
       aria-pressed={selected}
       aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + - Delete"
       onClick={() => {
         if (!move.dragging) onSelect();
       }}
+      onDoubleClick={onEdit}
       {...move.handlers}
       onKeyDown={onKeyDown}
       className={cn(

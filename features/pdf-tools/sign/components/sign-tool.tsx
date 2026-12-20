@@ -33,7 +33,7 @@ export function SignTool() {
       ) : sign.source ? (
         <SignerCard sign={sign} thumbnails={thumbnails} />
       ) : (
-        <EmptyDropZone sign={sign} />
+        <SignDropZone sign={sign} />
       )}
     </div>
   );
@@ -44,7 +44,7 @@ function rejectText(reason: RejectReason, size: number, limit: number) {
   return "This isn’t a PDF file.";
 }
 
-function EmptyDropZone({ sign }: { sign: SignController }) {
+export function SignDropZone({ sign }: { sign: SignController }) {
   return (
     <FileDropZone
       onFiles={sign.setFile}
@@ -110,46 +110,10 @@ function SignerCard({ sign, thumbnails }: SignerCardProps) {
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm md:rounded-xl">
-      <FileDropZone
-        onFiles={sign.setFile}
-        accept={ACCEPT}
-        multiple={false}
-        className="flex items-center gap-3 border-b border-border p-3 md:px-5 md:py-4"
-        overClassName="ring-2 ring-primary ring-inset"
-      >
-        {({ openPicker }) => (
-          <>
-            <FileThumb />
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-label font-medium">{source.file.name}</div>
-              <div className="font-mono text-body-sm text-muted-foreground">
-                {source.status === "ready" ? formatPages(sign.pageCount) : "—"} · {formatBytes(source.file.size)}
-              </div>
-            </div>
-            <Button variant="outline" size="sm" onClick={openPicker}>
-              Replace
-            </Button>
-            <Button variant="ghost" size="icon" onClick={sign.removeFile} aria-label={`Remove ${source.file.name}`}>
-              <X aria-hidden="true" strokeWidth={1.75} />
-            </Button>
-          </>
-        )}
-      </FileDropZone>
+      <SignFileBar sign={sign} />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-3 md:p-5">
-        {problem || sign.saveError ? (
-          <div role="alert" className="flex gap-3 rounded-md bg-destructive-subtle px-4 py-3 text-label font-normal text-destructive">
-            <CircleAlert className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.75} />
-            <div>
-              <b className="font-semibold">{problem ? "We couldn’t open this file." : "We couldn’t save your signed PDF."}</b>{" "}
-              {source.status === "encrypted"
-                ? `${source.file.name} is password-protected. Remove the password and try again.`
-                : source.status === "unreadable"
-                  ? `${source.file.name} is damaged and can’t be read. Try another copy.`
-                  : SAVE_ERRORS[sign.saveError ?? "failed"]}
-            </div>
-          </div>
-        ) : null}
+        <SignProblemAlert sign={sign} />
 
         {source.status === "ready" ? (
           <>
@@ -194,4 +158,57 @@ function SignerCard({ sign, thumbnails }: SignerCardProps) {
       </div>
     </div>
   );
+}
+
+/** The open file, with Replace and Remove. Dropping a new PDF on it replaces the file. */
+export function SignFileBar({ sign }: { sign: SignController }) {
+  const source = sign.source;
+  if (!source) return null;
+  return (
+    <FileDropZone
+      onFiles={sign.setFile}
+      accept={ACCEPT}
+      multiple={false}
+      className="flex items-center gap-3 border-b border-border p-3 md:px-5 md:py-4"
+      overClassName="ring-2 ring-primary ring-inset"
+    >
+      {({ openPicker }) => (
+        <>
+          <FileThumb />
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-label font-medium">{source.file.name}</div>
+            <div className="font-mono text-body-sm text-muted-foreground">
+              {source.status === "ready" ? formatPages(sign.pageCount) : "—"} · {formatBytes(source.file.size)}
+            </div>
+          </div>
+          <Button variant="outline" size="sm" onClick={openPicker}>
+            Replace
+          </Button>
+          <Button variant="ghost" size="icon" onClick={sign.removeFile} aria-label={`Remove ${source.file.name}`}>
+            <X aria-hidden="true" strokeWidth={1.75} />
+          </Button>
+        </>
+      )}
+    </FileDropZone>
+  );
+}
+
+/** Why the file can't be opened, or why saving failed. */
+export function SignProblemAlert({ sign, resultNoun = "signed" }: { sign: SignController; resultNoun?: string }) {
+  const source = sign.source;
+  if (!source) return null;
+  const problem = source.status === "encrypted" || source.status === "unreadable";
+  return problem || sign.saveError ? (
+    <div role="alert" className="flex gap-3 rounded-md bg-destructive-subtle px-4 py-3 text-label font-normal text-destructive">
+      <CircleAlert className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.75} />
+      <div>
+        <b className="font-semibold">{problem ? "We couldn’t open this file." : `We couldn’t save your ${resultNoun} PDF.`}</b>{" "}
+        {source.status === "encrypted"
+          ? `${source.file.name} is password-protected. Remove the password and try again.`
+          : source.status === "unreadable"
+            ? `${source.file.name} is damaged and can’t be read. Try another copy.`
+            : SAVE_ERRORS[sign.saveError ?? "failed"]}
+      </div>
+    </div>
+  ) : null;
 }

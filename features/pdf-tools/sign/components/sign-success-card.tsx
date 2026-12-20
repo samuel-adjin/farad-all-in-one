@@ -17,7 +17,10 @@ type SignSuccessCardProps = {
   result: SignResult;
   onBack: () => void;
   onRestart: () => void;
+  labels?: { title: string; back: string; restart: string };
 };
+
+const SIGN_LABELS = { title: "Your signed PDF is ready", back: "Keep signing", restart: "Sign another PDF" };
 
 const NEXT_TOOLS = [
   { id: "merge", label: "Merge" },
@@ -26,7 +29,7 @@ const NEXT_TOOLS = [
   { id: "edit", label: "Edit" },
 ];
 
-export function SignSuccessCard({ result, onBack, onRestart }: SignSuccessCardProps) {
+export function SignSuccessCard({ result, onBack, onRestart, labels = SIGN_LABELS }: SignSuccessCardProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Move focus to the result so keyboard and screen-reader users land on it.
@@ -41,7 +44,7 @@ export function SignSuccessCard({ result, onBack, onRestart }: SignSuccessCardPr
           <Check className="size-6" aria-hidden="true" strokeWidth={1.75} />
         </span>
         <h2 ref={headingRef} tabIndex={-1} className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.025em] outline-none md:text-h2">
-          Your signed PDF is ready
+          {labels.title}
         </h2>
         <p className="m-0 text-body text-muted-foreground">
           Download it below. Your original file hasn’t changed.
@@ -64,10 +67,10 @@ export function SignSuccessCard({ result, onBack, onRestart }: SignSuccessCardPr
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <PrivacyNote title="Processed in your browser.">Nothing is uploaded.</PrivacyNote>
           <Button variant="link" className="text-body-sm" onClick={onBack}>
-            Keep signing
+            {labels.back}
           </Button>
           <Button variant="link" className="text-body-sm" onClick={onRestart}>
-            Sign another PDF
+            {labels.restart}
           </Button>
         </div>
       </div>

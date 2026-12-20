@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { PageGeometry } from "@/features/pdf-tools/shared/utils/coords";
+import { viewportOf, type PageGeometry } from "@/features/pdf-tools/shared/utils/coords";
 import {
   commit,
   EMPTY_HISTORY,
+  fitSignatureRect,
+  fitTextRect,
+  textRectAt,
+  updateText,
   formatSigningDate,
   initialSignatureRect,
   initialTextRect,
@@ -11,6 +15,7 @@ import {
   resizeRect,
   signedFileName,
   TEXT_SIZE,
+  textWidth,
   undo,
   updateRect,
   type Placement,
@@ -84,5 +89,54 @@ describe("names and dates", () => {
 
   it("formats the date with characters standard fonts can show", () => {
     expect(formatSigningDate(new Date(2026, 11, 19))).toBe("Dec 19, 2026");
+  });
+});
+
+describe("fitSignatureRect", () => {
+  it("fits the signature inside a box, centred and keeping its shape", () => {
+    expect(fitSignatureRect({ x: 0, y: 0, width: 200, height: 40 }, 0, 100, 50)).toEqual({ x: 60, y: 0, width: 80, height: 40 });
+  });
+
+  it("swaps sides on a sideways page", () => {
+    expect(fitSignatureRect({ x: 0, y: 0, width: 40, height: 200 }, 90, 100, 50)).toEqual({ x: 0, y: 60, width: 40, height: 80 });
+  });
+});
+
+describe("click-to-type text boxes", () => {
+  it("starts a box at the clicked point, one line tall", () => {
+    const viewport = viewportOf(portrait);
+    // 100px across and 50px down from the top-left corner of an 800pt-tall page.
+    const rect = textRectAt(100, 50, viewport, portrait, "Hi", TEXT_SIZE);
+    expect(rect.x).toBeCloseTo(100);
+    expect(rect.y).toBeCloseTo(800 - 50 - TEXT_SIZE);
+    expect(rect.width).toBeCloseTo(textWidth("Hi"));
+    expect(rect.height).toBeCloseTo(TEXT_SIZE);
+  });
+
+  it("keeps the box on the page near an edge", () => {
+    const rect = textRectAt(590, 795, viewportOf(portrait), portrait, "A long line of text", TEXT_SIZE);
+    expect(rect.x + rect.width).toBeLessThanOrEqual(600);
+    expect(rect.y).toBeGreaterThanOrEqual(0);
+  });
+
+  it("runs along the page's height on a sideways page", () => {
+    const rect = textRectAt(100, 50, viewportOf(sideways), sideways, "Hi", TEXT_SIZE);
+    expect(rect.width).toBeCloseTo(TEXT_SIZE);
+    expect(rect.height).toBeCloseTo(textWidth("Hi"));
+  });
+
+  it("fits the width to new words and keeps the size", () => {
+    const rect = { x: 10, y: 10, width: 5, height: 20 };
+    expect(fitTextRect(rect, "Hello", portrait)).toEqual({ ...rect, width: textWidth("Hello", 20) });
+  });
+
+  it("changes only the text placement asked for", () => {
+    const rect = { x: 0, y: 0, width: 1, height: 1 };
+    const placements: Placement[] = [
+      { kind: "text", id: "a", pageIndex: 0, text: "old", rect },
+      { kind: "signature", id: "b", pageIndex: 0, assetId: "s", rect },
+    ];
+    expect(updateText(placements, "a", "new", { ...rect, width: 2 })[0]).toMatchObject({ text: "new", rect: { width: 2 } });
+    expect(updateText(placements, "b", "new", rect)[1]).toEqual(placements[1]);
   });
 });

@@ -1,22 +1,34 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { CalendarDays, Loader, Minus, Plus, Redo2, Signature, Trash2, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageImage } from "@/features/pdf-tools/shared/components/page-image";
 import { usePageObjects } from "@/features/pdf-tools/shared/hooks/use-page-objects";
 import type { PageThumbnails } from "@/features/pdf-tools/shared/hooks/use-page-thumbnails";
-import { viewportOf, type PageGeometry } from "@/features/pdf-tools/shared/utils/coords";
+import { viewportOf, type PageGeometry, type Viewport } from "@/features/pdf-tools/shared/utils/coords";
 import type { SignController, SignFile } from "../hooks/use-sign-pdf";
 import { describePlacement, formatSigningDate, type Placement } from "../utils/placements";
 import { PlacedItem } from "./placed-item";
 import { SignatureCreator } from "./signature-creator";
 
-type PageSignerProps = { sign: SignController; file: SignFile; thumbnails: PageThumbnails };
+type PageSignerProps = {
+  sign: SignController;
+  file: SignFile;
+  thumbnails: PageThumbnails;
+  /** Extra controls drawn over the page, under the placed items, such as form fields. */
+  renderOverlay?: (page: { geometry: PageGeometry; viewport: Viewport }) => ReactNode;
+  /** Shown at the top of the side panel. */
+  aside?: ReactNode;
+  /** When given, double-clicking a placed text (or pressing Enter on it) asks to edit its words. */
+  onEditText?: (placement: Placement, geometry: PageGeometry) => void;
+  /** A placement not to draw, e.g. one whose words are being edited in place. */
+  hiddenId?: string;
+};
 
 const GROW = 1.1;
 
-export function PageSigner({ sign, file, thumbnails }: PageSignerProps) {
+export function PageSigner({ sign, file, thumbnails, renderOverlay, aside, onEditText, hiddenId }: PageSignerProps) {
   const pageIndex = sign.pageIndex;
   const state = usePageObjects(file, pageIndex);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -25,6 +37,7 @@ export function PageSigner({ sign, file, thumbnails }: PageSignerProps) {
   const geometry = state.status === "ready" ? state.objects.geometry : null;
   const viewport = geometry ? viewportOf(geometry) : null;
   const pagePlacements = sign.placements.filter((p) => p.pageIndex === pageIndex);
+  const shownPlacements = hiddenId ? pagePlacements.filter((p) => p.id !== hiddenId) : pagePlacements;
   const showCreator = creating || !sign.signature;
 
   return (
@@ -49,8 +62,9 @@ export function PageSigner({ sign, file, thumbnails }: PageSignerProps) {
             style={viewport ? { aspectRatio: `${viewport.width} / ${viewport.height}` } : { aspectRatio: "3 / 4" }}
           >
             <PageImage thumbnails={thumbnails} file={file} pageIndex={pageIndex} size="large" className="absolute inset-0 size-full" />
+            {geometry && viewport ? renderOverlay?.({ geometry, viewport }) : null}
             {geometry && viewport ? (
-              pagePlacements.map((placement) => (
+              shownPlacements.map((placement) => (
                 <PlacedItem
                   key={placement.id}
                   placement={placement}
@@ -61,6 +75,7 @@ export function PageSigner({ sign, file, thumbnails }: PageSignerProps) {
                   onMove={(rect, message) => sign.move(placement.id, rect, geometry, message)}
                   onResize={(factor) => sign.resize(placement, factor, geometry)}
                   onRemove={() => sign.remove(placement)}
+                  onEdit={onEditText && placement.kind === "text" ? () => onEditText(placement, geometry) : undefined}
                 />
               ))
             ) : state.status === "error" ? (
@@ -77,6 +92,7 @@ export function PageSigner({ sign, file, thumbnails }: PageSignerProps) {
         </div>
 
         <div className="grid content-start gap-4">
+          {aside}
           {showCreator ? (
             <SignatureCreator
               sign={sign}

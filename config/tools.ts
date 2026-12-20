@@ -64,7 +64,7 @@ export const TOOLS: readonly Tool[] = [
   { id: "watermark", name: "Watermark", description: "Stamp text or a logo", category: "Edit", icon: Droplet, local: true, premium: false, href: ROUTES.watermark },
   { id: "annotate", name: "Annotate", description: "Highlight, comment, draw", category: "Edit", icon: Highlighter, local: true, premium: false, href: ROUTES.annotatePdf },
   { id: "sign", name: "Sign PDF", description: "Sign yourself, no account", category: "Sign", icon: Signature, local: true, premium: false, href: ROUTES.signPdf },
-  { id: "fill-sign", name: "Fill & sign", description: "Complete PDF forms", category: "Sign", icon: ClipboardPen, local: true, premium: false },
+  { id: "fill-sign", name: "Fill & sign", description: "Complete PDF forms", category: "Sign", icon: ClipboardPen, local: true, premium: false, href: ROUTES.fillSign },
   { id: "request-signatures", name: "Request signatures", description: "Track who has signed", category: "Sign", icon: Send, local: false, premium: true },
   { id: "audit-certificate", name: "Audit certificate", description: "Proof of every signature", category: "Sign", icon: CircleCheck, local: false, premium: true },
   { id: "protect", name: "Protect PDF", description: "Add a password", category: "Secure", icon: Lock, local: true, premium: false, href: ROUTES.protectPdf },
