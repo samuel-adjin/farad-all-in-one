@@ -4,6 +4,7 @@ import { AdSlot } from "@/components/shared/ad-slot";
 import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
 import { createPageMetadata } from "@/lib/seo/metadata";
+import { LandingLinks } from "@/features/landing-pages";
 import { SignFaq, SignHowTo, SignRelatedTools, SignTool, SIGN_GUIDE } from "@/features/pdf-tools/sign";
 
 const SEO = {
@@ -39,6 +40,7 @@ export default function SignPdfPage() {
         <SignHowTo />
         <AdSlot />
         <SignFaq />
+        <LandingLinks family="device" />
         <SignRelatedTools />
       </div>
     </main>

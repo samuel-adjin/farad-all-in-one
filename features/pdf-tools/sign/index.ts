@@ -11,3 +11,11 @@ export { useSignPdf, type SignController, type SignOptions } from "./hooks/use-s
 export { SignError } from "./utils/apply-signatures";
 export { fitTextRect, pagesWithPlacements, textRectAt, type Placement } from "./utils/placements";
 export { SIGN_GUIDE } from "./components/sign-guide";
+export { DrawPad } from "./components/draw-pad";
+export {
+  INK_COLORS,
+  renderDrawnSignature,
+  renderTypedSignature,
+  SIGNATURE_FONTS,
+  type RenderedSignature,
+} from "./utils/signature-image";

@@ -2,7 +2,7 @@
 
 import { loadDocument, loadPdfLib, yieldToBrowser } from "@/features/pdf-tools/shared/utils/pdf-document";
 import { openRasterDocument } from "@/features/pdf-tools/shared/utils/render-pdf-page";
-import { COMPRESSION_LEVELS, type CompressionLevel } from "./compression-levels";
+import { COMPRESSION_LEVELS, TARGET_LADDER, type CompressionLevel, type RasterSpec } from "./compression-levels";
 
 export class CompressError extends Error {
   constructor(readonly code: "encrypted" | "unreadable" | "aborted") {
@@ -18,31 +18,35 @@ type CompressOptions = {
   onProgress?: (progress: CompressProgress) => void;
 };
 
-export async function compressPdf(
-  source: ArrayBuffer,
-  level: CompressionLevel,
-  { signal, onProgress }: CompressOptions = {},
-): Promise<Uint8Array> {
-  const throwIfAborted = () => {
-    if (signal?.aborted) throw new CompressError("aborted");
-  };
+type LoadedPdf = Awaited<ReturnType<typeof openChecked>>;
 
-  // Checked first for every level, so PDF.js never asks for a password.
+async function openChecked(source: ArrayBuffer) {
+  // Checked first for every mode, so PDF.js never asks for a password.
   const loaded = await loadDocument(source);
   if (loaded.status !== "ready") throw new CompressError(loaded.status);
-  const doc = loaded.doc;
+  return loaded.doc;
+}
+
+function abortCheck(signal?: AbortSignal) {
+  return () => {
+    if (signal?.aborted) throw new CompressError("aborted");
+  };
+}
+
+/** Lossless: object streams pack the cross-reference table and small objects tightly. */
+async function saveLossless(doc: LoadedPdf): Promise<Uint8Array> {
+  return doc.save({ useObjectStreams: true });
+}
+
+/** Redraws every page as a JPEG at the given resolution and quality. */
+async function rasterize(
+  source: ArrayBuffer,
+  doc: LoadedPdf,
+  spec: RasterSpec,
+  { signal, onProgress }: CompressOptions,
+): Promise<Uint8Array> {
+  const throwIfAborted = abortCheck(signal);
   const pagesTotal = doc.getPageCount();
-  throwIfAborted();
-
-  const spec = COMPRESSION_LEVELS[level];
-  if (spec.keepsText || !spec.dpi || !spec.jpegQuality) {
-    // Lossless: object streams pack the cross-reference table and small objects tightly.
-    const output = await doc.save({ useObjectStreams: true });
-    throwIfAborted();
-    onProgress?.({ pagesDone: pagesTotal, pagesTotal });
-    return output;
-  }
-
   const { PDFDocument } = await loadPdfLib();
   const output = await PDFDocument.create();
   const title = doc.getTitle();
@@ -76,4 +80,62 @@ export async function compressPdf(
 
   throwIfAborted();
   return output.save({ useObjectStreams: true });
+}
+
+export async function compressPdf(
+  source: ArrayBuffer,
+  level: CompressionLevel,
+  options: CompressOptions = {},
+): Promise<Uint8Array> {
+  const throwIfAborted = abortCheck(options.signal);
+  const doc = await openChecked(source);
+  throwIfAborted();
+
+  const spec = COMPRESSION_LEVELS[level];
+  if (spec.keepsText || !spec.dpi || !spec.jpegQuality) {
+    const output = await saveLossless(doc);
+    throwIfAborted();
+    const pagesTotal = doc.getPageCount();
+    options.onProgress?.({ pagesDone: pagesTotal, pagesTotal });
+    return output;
+  }
+  return rasterize(source, doc, { dpi: spec.dpi, jpegQuality: spec.jpegQuality }, options);
+}
+
+export type TargetResult = {
+  output: Uint8Array;
+  /** False when even the strongest setting stayed above the target; output is then the smallest attempt. */
+  reachedTarget: boolean;
+  /** Whether text stayed selectable (only the lossless pass keeps it). */
+  keptText: boolean;
+};
+
+/**
+ * Tries the gentlest settings first and stops at the first output that fits,
+ * so the file keeps as much quality as the target allows.
+ */
+export async function compressPdfToTarget(
+  source: ArrayBuffer,
+  targetBytes: number,
+  options: CompressOptions = {},
+): Promise<TargetResult> {
+  const throwIfAborted = abortCheck(options.signal);
+  const doc = await openChecked(source);
+  throwIfAborted();
+
+  const lossless = await saveLossless(doc);
+  throwIfAborted();
+  if (lossless.byteLength <= targetBytes) {
+    const pagesTotal = doc.getPageCount();
+    options.onProgress?.({ pagesDone: pagesTotal, pagesTotal });
+    return { output: lossless, reachedTarget: true, keptText: true };
+  }
+
+  let smallest: TargetResult = { output: lossless, reachedTarget: false, keptText: true };
+  for (const spec of TARGET_LADDER) {
+    const output = await rasterize(source, doc, spec, options);
+    if (output.byteLength <= targetBytes) return { output, reachedTarget: true, keptText: false };
+    if (output.byteLength < smallest.output.byteLength) smallest = { output, reachedTarget: false, keptText: false };
+  }
+  return smallest;
 }

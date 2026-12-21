@@ -9,9 +9,11 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "postinstall": "node scripts/copy-mediapipe.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "@pdfsmaller/pdf-encrypt-lite": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

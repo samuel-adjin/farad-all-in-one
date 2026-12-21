@@ -25,7 +25,7 @@ export default function LinkToQrPage() {
             All tools
           </Link>
           <span aria-hidden="true">/</span>
-          <span>Links</span>
+          <span>QR codes</span>
         </nav>
         <h1 className="mt-3 mb-0 text-[30px] leading-9 font-semibold tracking-[-0.03em] md:text-h1">Link to QR code</h1>
         <p className="mt-3 mb-0 max-w-[520px] text-base leading-6 text-muted-foreground md:text-body-lg">

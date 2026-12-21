@@ -4,6 +4,7 @@ import { AdSlot } from "@/components/shared/ad-slot";
 import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
 import { createPageMetadata } from "@/lib/seo/metadata";
+import { LandingLinks } from "@/features/landing-pages";
 import { MergeFaq, MergeHowTo, MergeTool, RelatedTools, MERGE_GUIDE } from "@/features/pdf-tools/merge";
 
 const SEO = {
@@ -39,6 +40,7 @@ export default function MergePdfPage() {
         <MergeHowTo />
         <AdSlot />
         <MergeFaq />
+        <LandingLinks family="device" />
         <RelatedTools />
       </div>
     </main>

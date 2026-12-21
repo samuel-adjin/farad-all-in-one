@@ -5,7 +5,7 @@ import { PLANS } from "@/config/plans";
 import { inspectPdf } from "@/features/pdf-tools/shared/utils/pdf-document";
 import { checkPdfFile, type RejectReason } from "@/features/pdf-tools/shared/utils/validate-pdf";
 import type { CompressionLevel } from "../utils/compression-levels";
-import { CompressError, compressPdf, type CompressProgress } from "../utils/compress-pdf";
+import { CompressError, compressPdf, compressPdfToTarget, type CompressProgress } from "../utils/compress-pdf";
 import { compareSizes, compressedFileName, type SizeComparison } from "../utils/savings";
 
 export type CompressFile = {
@@ -20,6 +20,13 @@ export type CompressResult = SizeComparison & {
   fileName: string;
   originalSize: number;
   level: CompressionLevel;
+  /** Set when compressing to a target size. */
+  target?: { bytes: number; reached: boolean };
+};
+
+export type CompressOptions = {
+  /** Compress to fit under this many bytes instead of using a fixed level. */
+  targetBytes?: number;
 };
 
 type Phase = "editing" | "processing" | "success";
@@ -28,7 +35,7 @@ const FREE_LIMIT = PLANS.free.maxFileBytes;
 
 let idCounter = 0;
 
-export function useCompressPdf() {
+export function useCompressPdf({ targetBytes }: CompressOptions = {}) {
   const [source, setSource] = useState<CompressFile | null>(null);
   const [rejected, setRejected] = useState<{ name: string; size: number; reason: RejectReason } | null>(null);
   const [level, setLevel] = useState<CompressionLevel>("strong");
@@ -103,10 +110,17 @@ export function useCompressPdf() {
     setProgress({ pagesDone: 0, pagesTotal: pageCount });
 
     try {
-      const output = await compressPdf(await source.file.arrayBuffer(), level, {
-        signal: controller.signal,
-        onProgress: setProgress,
-      });
+      const bytes = await source.file.arrayBuffer();
+      const run = { signal: controller.signal, onProgress: setProgress };
+      let output: Uint8Array;
+      let target: CompressResult["target"];
+      if (targetBytes) {
+        const fitted = await compressPdfToTarget(bytes, targetBytes, run);
+        output = fitted.output;
+        target = { bytes: targetBytes, reached: fitted.reachedTarget || source.file.size <= targetBytes };
+      } else {
+        output = await compressPdf(bytes, level, run);
+      }
       releaseResult();
       const comparison = compareSizes(source.file.size, output.byteLength);
       // When compression didn't help, offer the untouched original instead.
@@ -121,6 +135,7 @@ export function useCompressPdf() {
         fileName: comparison.keptOriginal ? source.file.name : compressedFileName(source.file.name),
         originalSize: source.file.size,
         level,
+        target,
       });
       setPhase("success");
       setAnnouncement(
@@ -140,7 +155,7 @@ export function useCompressPdf() {
       abortRef.current = null;
       setProgress(null);
     }
-  }, [canCompress, source, pageCount, level, releaseResult]);
+  }, [canCompress, source, pageCount, level, targetBytes, releaseResult]);
 
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
@@ -173,6 +188,7 @@ export function useCompressPdf() {
     canCompress,
     announcement,
     freeLimitBytes: FREE_LIMIT,
+    targetBytes,
     setFile,
     removeFile,
     setLevel,

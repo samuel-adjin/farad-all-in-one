@@ -20,4 +20,13 @@ export const ROUTES = {
   pdfToJpg: "/pdf-to-jpg",
   jpgToPdf: "/jpg-to-pdf",
   linkToQr: "/link-to-qr-code",
+  wifiQr: "/wifi-qr-code",
+  vcardQr: "/vcard-qr-code",
+  pdfInfo: "/pdf-info",
+  resizeImage: "/resize-image",
+  passportPhoto: "/passport-photo",
+  signatureMaker: "/signature-maker",
+  invoiceGenerator: "/invoice-generator",
+  guides: "/guides",
+  openShared: "/open",
 } as const;

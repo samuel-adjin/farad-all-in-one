@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type DragEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type DragEvent, type ReactNode } from "react";
+import { takeSharedFile } from "@/lib/shared-file-handoff";
 import { cn } from "@/lib/utils";
 
 type FileDropZoneProps = {
@@ -29,6 +30,18 @@ export function FileDropZone({
 }: FileDropZoneProps) {
   const inputId = useId();
   const [isOver, setIsOver] = useState(false);
+  const onFilesRef = useRef(onFiles);
+
+  useEffect(() => {
+    onFilesRef.current = onFiles;
+  });
+
+  // A file shared from another app (see /open) arrives as if it had been dropped here.
+  useEffect(() => {
+    if (disabled) return;
+    const shared = takeSharedFile(accept);
+    if (shared) onFilesRef.current([shared]);
+  }, [accept, disabled]);
 
   const openPicker = () => document.getElementById(inputId)?.click();
 

@@ -4,6 +4,7 @@ import { AdSlot } from "@/components/shared/ad-slot";
 import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
 import { createPageMetadata } from "@/lib/seo/metadata";
+import { LandingLinks } from "@/features/landing-pages";
 import { CompressFaq, CompressHowTo, CompressRelatedTools, CompressTool, COMPRESS_GUIDE } from "@/features/pdf-tools/compress";
 
 const SEO = {
@@ -39,6 +40,7 @@ export default function CompressPdfPage() {
         <CompressHowTo />
         <AdSlot />
         <CompressFaq />
+        <LandingLinks family="compress-size" />
         <CompressRelatedTools />
       </div>
     </main>

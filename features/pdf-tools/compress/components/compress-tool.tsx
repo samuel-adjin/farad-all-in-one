@@ -14,8 +14,13 @@ import { LevelPicker } from "./level-picker";
 
 const ACCEPT = "application/pdf,.pdf";
 
-export function CompressTool() {
-  const compress = useCompressPdf();
+type CompressToolProps = {
+  /** Compress to fit under this size instead of offering levels. */
+  targetBytes?: number;
+};
+
+export function CompressTool({ targetBytes }: CompressToolProps = {}) {
+  const compress = useCompressPdf({ targetBytes });
 
   return (
     <div className="mx-auto max-w-[720px]">
@@ -134,7 +139,18 @@ function EditorCard({ compress }: { compress: CompressController }) {
               </div>
             ) : null}
 
-            {source.status === "ready" ? <LevelPicker value={compress.level} onChange={compress.setLevel} /> : null}
+            {source.status === "ready" && compress.targetBytes ? (
+              <p className="m-0 flex items-start gap-2 rounded-md bg-accent px-4 py-3 text-body-sm text-accent-foreground">
+                <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" strokeWidth={1.75} />
+                <span>
+                  We’ll make it as small as needed to fit under{" "}
+                  <b className="font-semibold">{formatBytes(compress.targetBytes)}</b>, keeping as much quality as we can.
+                  {source.file.size <= compress.targetBytes ? " This file is already under that size." : ""}
+                </span>
+              </p>
+            ) : source.status === "ready" ? (
+              <LevelPicker value={compress.level} onChange={compress.setLevel} />
+            ) : null}
           </div>
 
           <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-4 border-t border-border bg-background p-3 md:static md:px-5 md:py-4">
@@ -148,7 +164,7 @@ function EditorCard({ compress }: { compress: CompressController }) {
             )}
             <Button size="lg" className="w-full md:w-auto" onClick={compress.compress} aria-disabled={!compress.canCompress}>
               <Shrink aria-hidden="true" strokeWidth={1.75} />
-              Compress PDF
+              {compress.targetBytes ? `Compress to ${formatBytes(compress.targetBytes)}` : "Compress PDF"}
             </Button>
           </div>
         </>

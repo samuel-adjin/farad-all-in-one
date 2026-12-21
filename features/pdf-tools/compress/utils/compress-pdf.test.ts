@@ -35,3 +35,18 @@ describe("compressPdf (basic)", () => {
     });
   });
 });
+
+describe("compressPdfToTarget", () => {
+  it("returns the lossless result when it already fits", async () => {
+    const { compressPdfToTarget } = await import("./compress-pdf");
+    const result = await compressPdfToTarget(buffer(await makePdf(2)), 10 * 1024 * 1024);
+    expect(result).toMatchObject({ reachedTarget: true, keptText: true });
+    expect((await PDFDocument.load(result.output)).getPageCount()).toBe(2);
+  });
+
+  it("rejects password-protected files before trying anything", async () => {
+    const { compressPdfToTarget } = await import("./compress-pdf");
+    const locked = await makeEncryptedPdfFile("locked.pdf");
+    await expect(compressPdfToTarget(await locked.arrayBuffer(), 1000)).rejects.toMatchObject({ code: "encrypted" });
+  });
+});

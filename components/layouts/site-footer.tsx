@@ -3,6 +3,7 @@ import { ROUTES } from "@/config/routes";
 
 const LINKS = [
   { href: ROUTES.tools, label: "All tools" },
+  { href: ROUTES.guides, label: "Guides" },
 ];
 
 export function SiteFooter() {

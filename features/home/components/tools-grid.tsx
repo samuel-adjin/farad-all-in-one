@@ -48,7 +48,7 @@ export function ToolsGrid() {
             </span>
           </div>
         </div>
-        <div className="grid gap-7 md:grid-cols-3 md:gap-6 lg:grid-cols-6">
+        <div className="grid gap-7 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {TOOL_CATEGORIES.map((category) => (
             <div key={category}>
               <h3 className="m-0 mb-3 border-b border-border pb-3 text-body-sm leading-4 font-semibold tracking-[0.06em] text-muted-foreground uppercase">

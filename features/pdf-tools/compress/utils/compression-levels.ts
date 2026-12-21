@@ -1,5 +1,7 @@
 export type CompressionLevel = "basic" | "strong" | "extreme";
 
+export type RasterSpec = { dpi: number; jpegQuality: number };
+
 type LevelSpec = {
   label: string;
   hint: string;
@@ -16,3 +18,13 @@ export const COMPRESSION_LEVELS: Record<CompressionLevel, LevelSpec> = {
 };
 
 export const LEVEL_ORDER: readonly CompressionLevel[] = ["basic", "strong", "extreme"];
+
+/** Raster settings tried in order, best quality first, when compressing to a target size. */
+export const TARGET_LADDER: readonly RasterSpec[] = [
+  { dpi: 150, jpegQuality: 0.7 },
+  { dpi: 120, jpegQuality: 0.6 },
+  { dpi: 96, jpegQuality: 0.5 },
+  { dpi: 72, jpegQuality: 0.4 },
+  { dpi: 60, jpegQuality: 0.3 },
+  { dpi: 48, jpegQuality: 0.25 },
+];

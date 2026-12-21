@@ -70,6 +70,27 @@ export function websiteSchema(input: { name: string; description: string; url: s
   };
 }
 
+export function articleSchema(input: {
+  headline: string;
+  description: string;
+  url: string;
+  dateModified: string;
+  publisherName: string;
+  publisherUrl: string;
+}): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    url: input.url,
+    mainEntityOfPage: input.url,
+    dateModified: input.dateModified,
+    author: { "@type": "Organization", name: input.publisherName, url: input.publisherUrl },
+    publisher: { "@type": "Organization", name: input.publisherName, url: input.publisherUrl },
+  };
+}
+
 /** Serializes JSON-LD safely for inline <script>: escaping "<" prevents breaking out of the tag. */
 export function serializeJsonLd(data: JsonLdObject | readonly JsonLdObject[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

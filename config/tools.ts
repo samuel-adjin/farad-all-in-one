@@ -1,5 +1,12 @@
 import {
   ClipboardPen,
+  Contact,
+  FileSearch,
+  PenLine,
+  ReceiptText,
+  Scaling,
+  SquareUser,
+  Wifi,
   Droplet,
   Hash,
   Highlighter,
@@ -21,7 +28,7 @@ import {
 } from "lucide-react";
 import { ROUTES } from "./routes";
 
-export type ToolCategory = "Organize" | "Convert" | "Edit" | "Sign" | "Secure" | "Links";
+export type ToolCategory = "Organize" | "Convert" | "Edit" | "Sign" | "Secure" | "Image" | "QR codes" | "Create";
 
 export type Tool = {
   id: string;
@@ -41,7 +48,9 @@ export const TOOL_CATEGORIES: readonly ToolCategory[] = [
   "Edit",
   "Sign",
   "Secure",
-  "Links",
+  "Image",
+  "QR codes",
+  "Create",
 ];
 
 export const TOOLS: readonly Tool[] = [
@@ -50,6 +59,7 @@ export const TOOLS: readonly Tool[] = [
   { id: "compress", name: "Compress PDF", description: "Shrink for email and upload", category: "Organize", icon: Shrink, local: true, href: ROUTES.compressPdf },
   { id: "rotate", name: "Rotate pages", description: "Fix sideways scans", category: "Organize", icon: RotateCw, local: true, href: ROUTES.rotatePdf },
   { id: "reorder", name: "Reorder pages", description: "Drag pages into place", category: "Organize", icon: Layers, local: true, href: ROUTES.reorderPdf },
+  { id: "pdf-info", name: "PDF info", description: "Page count, sizes and details", category: "Organize", icon: FileSearch, local: true, href: ROUTES.pdfInfo },
   { id: "pdf-to-jpg", name: "PDF to JPG", description: "Every page as an image", category: "Convert", icon: Image, local: true, href: ROUTES.pdfToJpg },
   { id: "jpg-to-pdf", name: "JPG to PDF", description: "Photos and scans to PDF", category: "Convert", icon: Image, local: true, href: ROUTES.jpgToPdf },
   { id: "edit", name: "Edit PDF", description: "Change text and images", category: "Edit", icon: SquarePen, local: true, href: ROUTES.editPdf },
@@ -63,7 +73,13 @@ export const TOOLS: readonly Tool[] = [
   { id: "unlock", name: "Unlock PDF", description: "Remove a known password", category: "Secure", icon: LockOpen, local: true, href: ROUTES.unlockPdf },
   { id: "redact", name: "Redact PDF", description: "Black out text for good", category: "Secure", icon: Rows3, local: true, href: ROUTES.redactPdf },
   { id: "remove-metadata", name: "Remove metadata", description: "Strip author and history", category: "Secure", icon: Tag, local: true, href: ROUTES.removeMetadata },
-  { id: "link-to-qr", name: "Link to QR code", description: "Turn any URL into a QR code", category: "Links", icon: QrCode, local: true, href: ROUTES.linkToQr },
+  { id: "link-to-qr", name: "Link to QR code", description: "Turn any URL into a QR code", category: "QR codes", icon: QrCode, local: true, href: ROUTES.linkToQr },
+  { id: "wifi-qr", name: "Wi-Fi QR code", description: "Guests join with one scan", category: "QR codes", icon: Wifi, local: true, href: ROUTES.wifiQr },
+  { id: "vcard-qr", name: "Contact QR code", description: "Share your details as a vCard", category: "QR codes", icon: Contact, local: true, href: ROUTES.vcardQr },
+  { id: "resize-image", name: "Resize image", description: "Exact pixels or under any KB", category: "Image", icon: Scaling, local: true, href: ROUTES.resizeImage },
+  { id: "passport-photo", name: "Passport photo", description: "ID photo sizes and print sheet", category: "Image", icon: SquareUser, local: true, href: ROUTES.passportPhoto },
+  { id: "signature-maker", name: "Signature maker", description: "Type or draw, get a PNG", category: "Create", icon: PenLine, local: true, href: ROUTES.signatureMaker },
+  { id: "invoice-generator", name: "Invoice generator", description: "Free invoice PDF, no sign-up", category: "Create", icon: ReceiptText, local: true, href: ROUTES.invoiceGenerator },
 ];
 
 export function getTool(id: string): Tool | undefined {

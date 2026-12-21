@@ -5,6 +5,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const NAV: readonly NavLink[] = [
   { href: ROUTES.tools, label: "Tools" },
+  { href: ROUTES.guides, label: "Guides" },
 ];
 
 export function SiteHeader() {
