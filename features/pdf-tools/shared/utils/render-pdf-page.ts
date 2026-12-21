@@ -13,6 +13,8 @@ export type PreviewDocument = {
 
 export type RasterDocument = {
   pageCount: number;
+  /** The page's upright size in PDF points (rotation applied). */
+  getPageSize: (pageIndex: number) => Promise<{ width: number; height: number }>;
   /** Draws a page at `scale` (1 = 72 DPI) and encodes it as JPEG. Size is in PDF points. */
   renderPageJpeg: (
     pageIndex: number,
@@ -190,6 +192,11 @@ export async function openRasterDocument(file: Blob): Promise<RasterDocument> {
 
   return {
     pageCount: doc.numPages,
+    async getPageSize(pageIndex) {
+      const page = await doc.getPage(pageIndex + 1);
+      const { width, height } = page.getViewport({ scale: 1 });
+      return { width, height };
+    },
     async renderPageJpeg(pageIndex, scale, quality, signal) {
       const page = await doc.getPage(pageIndex + 1);
       // The scale-1 viewport already applies the page's rotation, so the output page is upright.

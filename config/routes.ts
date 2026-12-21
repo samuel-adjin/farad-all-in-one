@@ -18,4 +18,6 @@ export const ROUTES = {
   unlockPdf: "/unlock-pdf",
   redactPdf: "/redact-pdf",
   removeMetadata: "/remove-metadata",
+  pdfToJpg: "/pdf-to-jpg",
+  jpgToPdf: "/jpg-to-pdf",
 } as const;

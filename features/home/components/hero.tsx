@@ -8,7 +8,7 @@ import { ROUTES } from "@/config/routes";
 import { getTool } from "@/config/tools";
 import { formatBytes } from "@/lib/format";
 
-const QUICK_TOOLS = ["merge", "compress", "pdf-to-word", "sign"];
+const QUICK_TOOLS = ["merge", "compress", "jpg-to-pdf", "sign"];
 
 export function Hero() {
   return (
