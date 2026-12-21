@@ -10,3 +10,4 @@ export { SignSuccessCard } from "./components/sign-success-card";
 export { useSignPdf, type SignController, type SignOptions } from "./hooks/use-sign-pdf";
 export { SignError } from "./utils/apply-signatures";
 export { fitTextRect, pagesWithPlacements, textRectAt, type Placement } from "./utils/placements";
+export { SIGN_GUIDE } from "./components/sign-guide";

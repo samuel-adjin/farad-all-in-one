@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { WatermarkFaq, WatermarkHowTo, WatermarkRelatedTools, WatermarkTool } from "@/features/pdf-tools/watermark";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { WatermarkFaq, WatermarkHowTo, WatermarkRelatedTools, WatermarkTool, WATERMARK_GUIDE } from "@/features/pdf-tools/watermark";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Watermark PDF — stamp text or a logo, free",
   description:
     "Add a text or logo watermark to PDF pages. Set opacity, angle and a repeating pattern. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.watermark },
+  path: ROUTES.watermark,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function WatermarkPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={WATERMARK_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

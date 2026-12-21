@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { EditFaq, EditHowTo, EditRelatedTools, EditTool } from "@/features/pdf-tools/edit";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { EditFaq, EditHowTo, EditRelatedTools, EditTool, EDIT_GUIDE } from "@/features/pdf-tools/edit";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Edit PDF — change text and images free, in your browser",
   description:
     "Retype lines of text, replace or remove images, and add new pictures to a PDF. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.editPdf },
+  path: ROUTES.editPdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function EditPdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={EDIT_GUIDE} />
       <div className="mx-auto max-w-[880px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

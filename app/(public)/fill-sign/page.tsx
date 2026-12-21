@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { FillSignFaq, FillSignHowTo, FillSignRelatedTools, FillSignTool } from "@/features/pdf-tools/fill-sign";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { FillSignFaq, FillSignHowTo, FillSignRelatedTools, FillSignTool, FILL_SIGN_GUIDE } from "@/features/pdf-tools/fill-sign";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Fill & sign PDF forms — free, no account",
   description:
     "Fill in PDF form fields, tick boxes and add your signature and the date. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.fillSign },
+  path: ROUTES.fillSign,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function FillSignPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={FILL_SIGN_GUIDE} />
       <div className="mx-auto max-w-[1040px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

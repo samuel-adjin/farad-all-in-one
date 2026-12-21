@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { CompressFaq, CompressHowTo, CompressRelatedTools, CompressTool } from "@/features/pdf-tools/compress";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { CompressFaq, CompressHowTo, CompressRelatedTools, CompressTool, COMPRESS_GUIDE } from "@/features/pdf-tools/compress";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Compress PDF — shrink a PDF for email free, in your browser",
   description:
     "Make a PDF smaller for email and upload forms. Choose lossless or strong compression. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.compressPdf },
+  path: ROUTES.compressPdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function CompressPdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={COMPRESS_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

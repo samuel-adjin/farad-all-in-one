@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { ToolChip } from "@/components/shared/tool-chip";
+import type { ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { PLANS } from "@/config/plans";
 import { getTool } from "@/config/tools";
 import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
@@ -96,3 +97,9 @@ export function PdfToJpgRelatedTools() {
     </section>
   );
 }
+
+export const PDF_TO_JPG_GUIDE: ToolGuideContent = {
+  howToTitle: "How to convert PDF to JPG",
+  steps: STEPS,
+  faq: FAQ,
+};

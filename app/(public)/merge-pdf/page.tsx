@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { MergeFaq, MergeHowTo, MergeTool, RelatedTools } from "@/features/pdf-tools/merge";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { MergeFaq, MergeHowTo, MergeTool, RelatedTools, MERGE_GUIDE } from "@/features/pdf-tools/merge";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Merge PDF — combine PDF files free, in your browser",
   description:
     "Combine PDFs into one file in the order you choose. Free, no account, and your files never leave your device.",
-  alternates: { canonical: ROUTES.mergePdf },
+  path: ROUTES.mergePdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function MergePdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={MERGE_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

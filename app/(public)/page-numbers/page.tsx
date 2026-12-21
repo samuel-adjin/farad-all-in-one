@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { PageNumbersFaq, PageNumbersHowTo, PageNumbersRelatedTools, PageNumbersTool } from "@/features/pdf-tools/page-numbers";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { PageNumbersFaq, PageNumbersHowTo, PageNumbersRelatedTools, PageNumbersTool, PAGE_NUMBERS_GUIDE } from "@/features/pdf-tools/page-numbers";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Add page numbers to PDF — simple or Bates numbering, free",
   description:
     "Number PDF pages with “Page 1 of 9” or Bates labels like ACME000001. Choose position and page range. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.pageNumbers },
+  path: ROUTES.pageNumbers,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function PageNumbersPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={PAGE_NUMBERS_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

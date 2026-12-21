@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { AnnotateFaq, AnnotateHowTo, AnnotateRelatedTools, AnnotateTool } from "@/features/pdf-tools/annotate";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { AnnotateFaq, AnnotateHowTo, AnnotateRelatedTools, AnnotateTool, ANNOTATE_GUIDE } from "@/features/pdf-tools/annotate";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Annotate PDF — highlight, comment and draw, free",
   description:
     "Highlight text, add comments and draw on a PDF. Saved as standard annotations that open in any reader. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.annotatePdf },
+  path: ROUTES.annotatePdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function AnnotatePdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={ANNOTATE_GUIDE} />
       <div className="mx-auto max-w-[1040px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

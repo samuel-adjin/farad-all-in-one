@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { AddTextFaq, AddTextHowTo, AddTextRelatedTools, EditTool } from "@/features/pdf-tools/edit";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { AddTextFaq, AddTextHowTo, AddTextRelatedTools, EditTool, ADD_TEXT_GUIDE } from "@/features/pdf-tools/edit";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Add text to PDF — type anywhere on a page, free",
   description:
     "Click anywhere on a PDF and type. Choose the font, size and colour, then download. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.addText },
+  path: ROUTES.addText,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function AddTextPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={ADD_TEXT_GUIDE} />
       <div className="mx-auto max-w-[880px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

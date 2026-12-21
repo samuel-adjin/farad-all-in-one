@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { SignFaq, SignHowTo, SignRelatedTools, SignTool } from "@/features/pdf-tools/sign";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { SignFaq, SignHowTo, SignRelatedTools, SignTool, SIGN_GUIDE } from "@/features/pdf-tools/sign";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Sign PDF — add your signature free, no account",
   description:
     "Type, draw or upload your signature and place it on any page of a PDF, with the date. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.signPdf },
+  path: ROUTES.signPdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function SignPdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={SIGN_GUIDE} />
       <div className="mx-auto max-w-[1040px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

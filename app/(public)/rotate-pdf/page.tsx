@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { RotateFaq, RotateHowTo, RotateRelatedTools, RotateTool } from "@/features/pdf-tools/rotate";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { RotateFaq, RotateHowTo, RotateRelatedTools, RotateTool, ROTATE_GUIDE } from "@/features/pdf-tools/rotate";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Rotate PDF pages — fix sideways scans free, in your browser",
   description:
     "Turn single pages or a whole PDF left or right to fix sideways and upside-down scans. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.rotatePdf },
+  path: ROUTES.rotatePdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function RotatePdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={ROTATE_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

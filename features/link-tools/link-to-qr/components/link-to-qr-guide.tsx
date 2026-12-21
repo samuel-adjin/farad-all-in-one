@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { ToolChip } from "@/components/shared/tool-chip";
+import type { ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { getTool } from "@/config/tools";
 
 const STEPS = [
@@ -90,3 +91,9 @@ export function LinkToQrRelatedTools() {
     </section>
   );
 }
+
+export const LINK_TO_QR_GUIDE: ToolGuideContent = {
+  howToTitle: "How to turn a link into a QR code",
+  steps: STEPS,
+  faq: FAQ,
+};

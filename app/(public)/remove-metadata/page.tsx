@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { RemoveMetadataFaq, RemoveMetadataHowTo, RemoveMetadataRelatedTools, RemoveMetadataTool } from "@/features/pdf-tools/remove-metadata";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { RemoveMetadataFaq, RemoveMetadataHowTo, RemoveMetadataRelatedTools, RemoveMetadataTool, REMOVE_METADATA_GUIDE } from "@/features/pdf-tools/remove-metadata";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Remove PDF metadata — strip author and history, free",
   description:
     "Remove the author, dates, software, XMP metadata and hidden edit history from a PDF. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.removeMetadata },
+  path: ROUTES.removeMetadata,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function RemoveMetadataPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={REMOVE_METADATA_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { SplitFaq, SplitHowTo, SplitRelatedTools, SplitTool } from "@/features/pdf-tools/split";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { SplitFaq, SplitHowTo, SplitRelatedTools, SplitTool, SPLIT_GUIDE } from "@/features/pdf-tools/split";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Split PDF — extract pages or ranges free, in your browser",
   description:
     "Pull pages out of a PDF, split it by ranges, or save every page as its own file. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.splitPdf },
+  path: ROUTES.splitPdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function SplitPdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={SPLIT_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

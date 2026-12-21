@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { PdfToJpgFaq, PdfToJpgHowTo, PdfToJpgRelatedTools, PdfToJpgTool } from "@/features/pdf-tools/pdf-to-jpg";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { PdfToJpgFaq, PdfToJpgHowTo, PdfToJpgRelatedTools, PdfToJpgTool, PDF_TO_JPG_GUIDE } from "@/features/pdf-tools/pdf-to-jpg";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "PDF to JPG — turn every page into an image, free",
   description:
     "Convert each page of a PDF into a high-quality JPG at 150 or 300 DPI. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.pdfToJpg },
+  path: ROUTES.pdfToJpg,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function PdfToJpgPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={PDF_TO_JPG_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

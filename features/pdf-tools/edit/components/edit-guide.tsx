@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { ToolChip } from "@/components/shared/tool-chip";
+import type { ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { PLANS } from "@/config/plans";
 import { getTool } from "@/config/tools";
 import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
@@ -150,3 +151,15 @@ export const EditRelatedTools = () => <RelatedTools id="edit-related" tools={REL
 export const AddTextHowTo = () => <HowTo id="add-text-howto" title="How to add text to a PDF" steps={ADD_TEXT_STEPS} />;
 export const AddTextFaq = () => <Faq id="add-text-faq" items={ADD_TEXT_FAQ} />;
 export const AddTextRelatedTools = () => <RelatedTools id="add-text-related" tools={ADD_TEXT_RELATED} />;
+
+export const EDIT_GUIDE: ToolGuideContent = {
+  howToTitle: "How to edit a PDF",
+  steps: STEPS,
+  faq: FAQ,
+};
+
+export const ADD_TEXT_GUIDE: ToolGuideContent = {
+  howToTitle: "How to add text to a PDF",
+  steps: ADD_TEXT_STEPS,
+  faq: ADD_TEXT_FAQ,
+};

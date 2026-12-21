@@ -1,3 +1,4 @@
+import type { ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { PLANS } from "@/config/plans";
 import { GuideFaq, GuideHowTo, GuideRelatedTools } from "@/features/pdf-tools/sign";
 import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
@@ -47,3 +48,9 @@ const RELATED = ["sign", "request-signatures", "edit", "add-text", "protect"];
 export const FillSignHowTo = () => <GuideHowTo id="fill-sign-howto" title="How to fill and sign a PDF form" steps={STEPS} />;
 export const FillSignFaq = () => <GuideFaq id="fill-sign-faq" items={FAQ} />;
 export const FillSignRelatedTools = () => <GuideRelatedTools id="fill-sign-related" tools={RELATED} />;
+
+export const FILL_SIGN_GUIDE: ToolGuideContent = {
+  howToTitle: "How to fill and sign a PDF form",
+  steps: STEPS,
+  faq: FAQ,
+};

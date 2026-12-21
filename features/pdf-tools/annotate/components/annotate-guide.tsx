@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { ToolChip } from "@/components/shared/tool-chip";
+import type { ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { PLANS } from "@/config/plans";
 import { getTool } from "@/config/tools";
 import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
@@ -114,3 +115,9 @@ function RelatedTools({ id, tools }: { id: string; tools: readonly string[] }) {
 export const AnnotateHowTo = () => <HowTo id="annotate-howto" title="How to annotate a PDF" steps={STEPS} />;
 export const AnnotateFaq = () => <Faq id="annotate-faq" items={FAQ} />;
 export const AnnotateRelatedTools = () => <RelatedTools id="annotate-related" tools={RELATED} />;
+
+export const ANNOTATE_GUIDE: ToolGuideContent = {
+  howToTitle: "How to annotate a PDF",
+  steps: STEPS,
+  faq: FAQ,
+};

@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { ProtectFaq, ProtectHowTo, ProtectRelatedTools, ProtectTool } from "@/features/pdf-tools/protect";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { ProtectFaq, ProtectHowTo, ProtectRelatedTools, ProtectTool, PROTECT_GUIDE } from "@/features/pdf-tools/protect";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Protect PDF — add a password, free",
   description:
     "Password-protect a PDF and optionally restrict printing, copying and editing. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.protectPdf },
+  path: ROUTES.protectPdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function ProtectPdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={PROTECT_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { RedactFaq, RedactHowTo, RedactRelatedTools, RedactTool } from "@/features/pdf-tools/redact";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { RedactFaq, RedactHowTo, RedactRelatedTools, RedactTool, REDACT_GUIDE } from "@/features/pdf-tools/redact";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Redact PDF — black out text for good, free",
   description:
     "Permanently remove names, numbers and other sensitive content from a PDF, not just cover it. Free, no account, and your file never leaves your device.",
-  alternates: { canonical: ROUTES.redactPdf },
+  path: ROUTES.redactPdf,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function RedactPdfPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={REDACT_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

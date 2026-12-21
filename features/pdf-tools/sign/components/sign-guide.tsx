@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { ToolChip } from "@/components/shared/tool-chip";
+import type { ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { PLANS } from "@/config/plans";
 import { getTool } from "@/config/tools";
 import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
@@ -110,3 +111,9 @@ export function RelatedTools({ id, tools }: { id: string; tools: readonly string
 export const SignHowTo = () => <HowTo id="sign-howto" title="How to sign a PDF" steps={STEPS} />;
 export const SignFaq = () => <Faq id="sign-faq" items={FAQ} />;
 export const SignRelatedTools = () => <RelatedTools id="sign-related" tools={RELATED} />;
+
+export const SIGN_GUIDE: ToolGuideContent = {
+  howToTitle: "How to sign a PDF",
+  steps: STEPS,
+  faq: FAQ,
+};

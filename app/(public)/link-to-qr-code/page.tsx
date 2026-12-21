@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/ad-slot";
+import { ToolStructuredData } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
-import { LinkToQrFaq, LinkToQrHowTo, LinkToQrRelatedTools, LinkToQrTool } from "@/features/link-tools/link-to-qr";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { LinkToQrFaq, LinkToQrHowTo, LinkToQrRelatedTools, LinkToQrTool, LINK_TO_QR_GUIDE } from "@/features/link-tools/link-to-qr";
 
-export const metadata: Metadata = {
+const SEO = {
   title: "Link to QR code — free QR code generator for any URL",
   description:
     "Turn any link into a QR code you can download as PNG or SVG. Free, no account, codes never expire, and your link never leaves your device.",
-  alternates: { canonical: ROUTES.linkToQr },
+  path: ROUTES.linkToQr,
 };
+
+export const metadata: Metadata = createPageMetadata(SEO);
 
 export default function LinkToQrPage() {
   return (
     <main className="wrap pb-22">
+      <ToolStructuredData path={SEO.path} description={SEO.description} guide={LINK_TO_QR_GUIDE} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
           <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">

@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { ToolChip } from "@/components/shared/tool-chip";
+import type { ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { PLANS } from "@/config/plans";
 import { getTool } from "@/config/tools";
 import { formatBytes } from "@/features/pdf-tools/shared/utils/format";
@@ -100,3 +101,9 @@ export function RedactRelatedTools() {
     </section>
   );
 }
+
+export const REDACT_GUIDE: ToolGuideContent = {
+  howToTitle: "How to redact a PDF",
+  steps: STEPS,
+  faq: FAQ,
+};
