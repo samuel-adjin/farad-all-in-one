@@ -1,7 +1,6 @@
 export const ROUTES = {
   home: "/",
   tools: "/#tools",
-  pricing: "/#pricing",
   mergePdf: "/merge-pdf",
   splitPdf: "/split-pdf",
   compressPdf: "/compress-pdf",
@@ -20,4 +19,5 @@ export const ROUTES = {
   removeMetadata: "/remove-metadata",
   pdfToJpg: "/pdf-to-jpg",
   jpgToPdf: "/jpg-to-pdf",
+  linkToQr: "/link-to-qr-code",
 } as const;

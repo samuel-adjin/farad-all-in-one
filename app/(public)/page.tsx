@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/features/home/components/hero";
-import { PricingSection } from "@/features/home/components/pricing-section";
 import { PrivacySection } from "@/features/home/components/privacy-section";
 import { ToolsGrid } from "@/features/home/components/tools-grid";
 import { ROUTES } from "@/config/routes";
@@ -15,7 +14,6 @@ export default function HomePage() {
       <Hero />
       <ToolsGrid />
       <PrivacySection />
-      <PricingSection />
     </main>
   );
 }

@@ -9,7 +9,6 @@ import { useMergePdf, type MergeController } from "../hooks/use-merge-pdf";
 import { usePageThumbnails, type PageThumbnails } from "@/features/pdf-tools/shared/hooks/use-page-thumbnails";
 import { formatBytes, formatPages, pluralFiles } from "@/features/pdf-tools/shared/utils/format";
 import { FileList } from "./file-list";
-import { LargeFileUpsell } from "./large-file-upsell";
 import { PagesPanel } from "./pages-panel";
 import { ProcessingCard } from "./processing-card";
 import { RejectedFiles } from "./rejected-files";
@@ -189,7 +188,6 @@ function EditorCard({ merge, thumbnails, view, onViewChange, filterFileId, onFil
             ) : null}
 
             <RejectedFiles files={rejected} limitBytes={merge.freeLimitBytes} onDismiss={merge.dismissRejected} />
-            {hasTooLarge ? <LargeFileUpsell /> : null}
 
             {!hasTooLarge ? (
               <button

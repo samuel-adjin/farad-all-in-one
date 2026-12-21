@@ -24,7 +24,7 @@ const FAQ = [
   },
   {
     q: "Is there a size limit?",
-    a: `Free rotation takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Premium raises the limit to ${formatBytes(PLANS.premium.maxFileBytes)}.`,
+    a: `Rotation takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}.`,
   },
   {
     q: "Is the original file changed?",

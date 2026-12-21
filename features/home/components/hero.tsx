@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CircleCheck, Clock, Lock, Plus, Upload } from "lucide-react";
+import { CircleCheck, Lock, Plus, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PrivacyNote } from "@/components/shared/privacy-note";
 import { ToolChip } from "@/components/shared/tool-chip";
@@ -36,8 +36,8 @@ export function Hero() {
             <PrivacyNote icon={CircleCheck} title="No sign-up">
               for any free tool
             </PrivacyNote>
-            <PrivacyNote icon={Clock} title="60-minute">
-              auto-delete for uploads
+            <PrivacyNote icon={Lock} title="Nothing uploaded">
+              files stay on your device
             </PrivacyNote>
           </div>
         </div>

@@ -20,7 +20,7 @@ export const MERGE_FAQ = [
   },
   {
     q: "Is there a limit on files or size?",
-    a: `Free merges take PDFs up to ${formatBytes(PLANS.free.maxFileBytes)} each. Premium raises the limit to ${formatBytes(PLANS.premium.maxFileBytes)} per file.`,
+    a: `Merges take PDFs up to ${formatBytes(PLANS.free.maxFileBytes)} each.`,
   },
   {
     q: "Will links, bookmarks and form fields survive?",

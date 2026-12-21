@@ -38,7 +38,7 @@ export function ReorderTool() {
 }
 
 function rejectText(reason: RejectReason, size: number, limit: number) {
-  if (reason === "too-large") return `${formatBytes(size)} — over the ${formatBytes(limit)} free limit.`;
+  if (reason === "too-large") return `${formatBytes(size)} — over the ${formatBytes(limit)} size limit.`;
   return "This isn’t a PDF file.";
 }
 

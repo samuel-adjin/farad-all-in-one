@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: "Is there a size limit?",
-    a: `Free compression takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Premium raises the limit to ${formatBytes(PLANS.premium.maxFileBytes)}.`,
+    a: `Compression takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}.`,
   },
   {
     q: "Can I compress password-protected PDFs?",

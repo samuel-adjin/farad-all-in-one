@@ -14,7 +14,7 @@ type RejectedFilesProps = {
 function reasonText(file: RejectedFile, limitBytes: number): string {
   switch (file.reason) {
     case "too-large":
-      return `${formatBytes(file.size)} — over the ${formatBytes(limitBytes)} free limit. Not added.`;
+      return `${formatBytes(file.size)} — over the ${formatBytes(limitBytes)} size limit. Not added.`;
     case "not-pdf":
       return "This isn’t a PDF file. Not added.";
     case "too-many":

@@ -2,10 +2,6 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import { TOOLS, TOOL_CATEGORIES, type Tool } from "@/config/tools";
 
-function PremiumTag() {
-  return <span className="rounded-[4px] bg-accent px-1.5 text-[11px] leading-4 font-medium text-accent-foreground">Premium</span>;
-}
-
 function ToolItem({ tool }: { tool: Tool }) {
   const Icon = tool.icon;
   const body = (
@@ -18,8 +14,7 @@ function ToolItem({ tool }: { tool: Tool }) {
           {tool.name}
           {tool.local ? (
             <Lock className="size-3 text-success" aria-label="Runs in your browser" strokeWidth={1.75} />
-          ) : null}
-          {tool.premium ? <PremiumTag /> : null}
+          ) : null}
           {tool.href ? null : <span className="sr-only">(coming soon)</span>}
         </span>
         <span className="block text-body-sm leading-[18px] text-muted-foreground">{tool.description}</span>
@@ -51,13 +46,9 @@ export function ToolsGrid() {
               <Lock className="size-4 text-success" aria-hidden="true" strokeWidth={1.75} />
               Runs in your browser
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <PremiumTag />
-              Needs an account
-            </span>
           </div>
         </div>
-        <div className="grid gap-7 md:grid-cols-3 md:gap-6 lg:grid-cols-5">
+        <div className="grid gap-7 md:grid-cols-3 md:gap-6 lg:grid-cols-6">
           {TOOL_CATEGORIES.map((category) => (
             <div key={category}>
               <h3 className="m-0 mb-3 border-b border-border pb-3 text-body-sm leading-4 font-semibold tracking-[0.06em] text-muted-foreground uppercase">

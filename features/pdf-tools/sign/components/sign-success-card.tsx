@@ -1,14 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { Check, Cloud, Download } from "lucide-react";
+import { Check, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FileThumb } from "@/components/shared/file-thumb";
 import { PrivacyNote } from "@/components/shared/privacy-note";
 import { ToolChip } from "@/components/shared/tool-chip";
-import { PLANS } from "@/config/plans";
-import { ROUTES } from "@/config/routes";
 import { getTool } from "@/config/tools";
 import { formatBytes, formatPages } from "@/features/pdf-tools/shared/utils/format";
 import type { SignResult } from "../hooks/use-sign-pdf";
@@ -83,17 +80,7 @@ export function SignSuccessCard({ result, onBack, onRestart, labels = SIGN_LABEL
               return tool ? <ToolChip key={id} icon={tool.icon} label={label} href={tool.href} /> : null;
             })}
           </div>
-        </div>
-        <div className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg bg-accent p-4 text-accent-foreground md:grid-cols-[auto_1fr_auto]">
-          <Cloud className="size-5" aria-hidden="true" strokeWidth={1.75} />
-          <p className="m-0 text-body-sm">
-            <b className="font-semibold">Keep it in Inkwell</b> — save to a folder, share a link, and track who signs.{" "}
-            {PLANS.premium.storageLabel} for ${PLANS.premium.priceMonthlyUsd}/month.
-          </p>
-          <Button asChild variant="outline" size="sm" className="col-span-full md:col-span-1">
-            <Link href={ROUTES.pricing}>Save to Inkwell</Link>
-          </Button>
-        </div>
+        </div>
       </div>
     </div>
   );

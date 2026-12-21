@@ -38,7 +38,7 @@ const FAQ = [
   },
   {
     q: "Is there a size limit?",
-    a: `Free filling takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Premium raises the limit to ${formatBytes(PLANS.premium.maxFileBytes)}. Password-protected PDFs need their password removed first.`,
+    a: `Filling takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Password-protected PDFs need their password removed first.`,
   },
 ];
 

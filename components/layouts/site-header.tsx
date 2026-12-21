@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/config/routes";
 import { MobileMenu, type NavLink } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV: readonly NavLink[] = [
   { href: ROUTES.tools, label: "Tools" },
-  { href: ROUTES.pricing, label: "Pricing" },
 ];
 
 export function SiteHeader() {
@@ -29,10 +27,6 @@ export function SiteHeader() {
         </nav>
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          {/* Sign-in and checkout are not built yet; this points at pricing for now. */}
-          <Button asChild variant="outline">
-            <Link href={ROUTES.pricing}>Get Premium</Link>
-          </Button>
         </div>
         <MobileMenu links={NAV} />
       </div>

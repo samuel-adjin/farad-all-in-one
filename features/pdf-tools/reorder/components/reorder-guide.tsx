@@ -28,7 +28,7 @@ const FAQ = [
   },
   {
     q: "Is there a size limit?",
-    a: `Free reordering takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Premium raises the limit to ${formatBytes(PLANS.premium.maxFileBytes)}.`,
+    a: `Reordering takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}.`,
   },
   {
     q: "Is the original file changed?",

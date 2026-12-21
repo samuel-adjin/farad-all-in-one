@@ -9,13 +9,7 @@ export const PLANS = {
     name: "Free",
     priceMonthlyUsd: 0,
     maxFileBytes: 25 * MB,
-  },
-  premium: {
-    name: "Premium",
-    priceMonthlyUsd: 5,
-    maxFileBytes: 200 * MB,
-    storageLabel: "10 GB",
-  },
+  }
 } as const;
 
 export type PlanId = keyof typeof PLANS;

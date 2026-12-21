@@ -57,12 +57,11 @@ describe("MergeTool", () => {
     expect(screen.getByText("Add at least 2 PDFs to merge")).toBeInTheDocument();
   });
 
-  it("rejects non-PDFs and files over the free limit, and offers Premium", async () => {
+  it("rejects non-PDFs and files over the size limit", async () => {
     const big = new File([new Uint8Array(26 * 1024 * 1024)], "huge-scan.pdf", { type: "application/pdf" });
     await setup([await makePdfFile("a.pdf", 1), makeFakePdfFile("notes.pdf"), big]);
     expect(await screen.findByText(/isn’t a PDF file/)).toBeInTheDocument();
-    expect(screen.getByText(/26 MB — over the 25 MB free limit/)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Merge files up to 200 MB with Premium/ })).toBeInTheDocument();
+    expect(screen.getByText(/26 MB — over the 25 MB size limit/)).toBeInTheDocument();
   });
 
   it("blocks merging and explains a password-protected file", async () => {

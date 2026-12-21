@@ -35,12 +35,8 @@ const FAQ = [
     a: "Yes. Make your signature once, then place it on as many pages as you like. Use the page list below the document to move between pages.",
   },
   {
-    q: "Can someone else sign the PDF too?",
-    a: "With Premium you can send a document for others to sign and track who has signed. They don’t need an account.",
-  },
-  {
     q: "Is there a size limit?",
-    a: `Free signing takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Premium raises the limit to ${formatBytes(PLANS.premium.maxFileBytes)}. Password-protected PDFs need their password removed first.`,
+    a: `Signing takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)}. Password-protected PDFs need their password removed first.`,
   },
 ];
 

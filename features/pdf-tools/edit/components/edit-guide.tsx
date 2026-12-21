@@ -20,7 +20,7 @@ const UPLOAD_QUESTION = {
 
 const SIZE_QUESTION = {
   q: "Is there a size limit?",
-  a: `Free editing takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)} and PNG or JPG images up to 10 MB. Premium raises the PDF limit to ${formatBytes(PLANS.premium.maxFileBytes)}.`,
+  a: `Editing takes PDFs up to ${formatBytes(PLANS.free.maxFileBytes)} and PNG or JPG images up to 10 MB.`,
 };
 
 const PASSWORD_QUESTION = {
